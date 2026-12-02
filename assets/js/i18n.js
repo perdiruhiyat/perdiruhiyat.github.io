@@ -78,8 +78,8 @@ window.I18N = {
     "p4.title": "MikroTik routing infrastructure migration",
     "p4.kind": "RouterOS 6 to 7, static to OSPF",
     "p4.l0": "Tested the whole migration myself in a simulated environment, then rolled it out to the head office and every branch office.",
-    "p4.l1": "Upgraded MikroTik RouterOS from version 6 to version 7 as part of the company's network modernization. This was also the prerequisite for the WireGuard migration, since WireGuard is only available in RouterOS v7.",
-    "p4.l2": "Migrated from static routing to dynamic routing (OSPF) for better scalability, route management, and reliability.",
+    "p4.l1": "Step one: upgraded every MikroTik router from RouterOS version 6 to version 7. This came before the VPN migration, since WireGuard is only available in RouterOS v7.",
+    "p4.l2": "Step two, once the WireGuard tunnels were running: migrated from static routing to dynamic routing (OSPF) for better scalability, route management, and reliability.",
     "p4.l3": "Configured OSPF parameters and validated connectivity across all sites after the migration.",
     "p5.title": "Remote Monitoring & Management rollout",
     "p5.l1": "Implemented Tactical RMM for centralized endpoint management.",
@@ -163,9 +163,9 @@ window.I18N = {
   /* Isi panel peta infrastruktur */
   topo: {
     rtr:  { code: "RTR", title: { id: "MikroTik RouterOS, kantor pusat", en: "MikroTik RouterOS, head office" },
-            desc: { id: "Router utama. Saya meng-upgrade RouterOS dari versi 6 ke 7, langkah yang harus dilakukan dulu sebelum WireGuard bisa dipakai, lalu memindahkan routing dari static ke OSPF. Semuanya saya uji sendiri di simulasi sebelum diterapkan.", en: "The main router. I upgraded RouterOS from version 6 to 7, which had to come first before WireGuard could be used, and moved routing from static routes to OSPF. I tested everything myself in a simulation before rolling it out." } },
+            desc: { id: "Router utama. Urutannya: upgrade RouterOS dari versi 6 ke 7 (syarat WireGuard), migrasi VPN ke WireGuard, lalu routing static diganti OSPF. Semuanya saya uji sendiri di simulasi sebelum diterapkan.", en: "The main router. The order was: upgrade RouterOS from version 6 to 7 (required for WireGuard), migrate the VPN to WireGuard, then replace static routes with OSPF. I tested every step myself in a simulation before rolling it out." } },
     wg:   { code: "VPN", title: { id: "Tunnel WireGuard ke tiga cabang", en: "WireGuard tunnels to three branches" },
-            desc: { id: "Tahun 2022 saya memigrasikan VPN site-to-site dari L2TP ke WireGuard untuk Surabaya, Bandung, dan Semarang. Konfigurasinya saya uji dulu di simulasi, baru diterapkan.", en: "In 2022 I migrated the site-to-site VPN from L2TP to WireGuard for Surabaya, Bandung, and Semarang. I tested the configuration in a simulation first, then rolled it out." } },
+            desc: { id: "Tahun 2022 saya memigrasikan VPN site-to-site dari L2TP ke WireGuard untuk Surabaya, Bandung, dan Semarang. Konfigurasinya saya uji dulu di simulasi, baru diterapkan. Setelah tunnel berjalan, routing antarsitus dipindah dari static ke OSPF.", en: "In 2022 I migrated the site-to-site VPN from L2TP to WireGuard for Surabaya, Bandung, and Semarang. I tested the configuration in a simulation first, then rolled it out. Once the tunnels were up, inter-site routing moved from static routes to OSPF." } },
     sw:   { code: "SW", title: { id: "Switch dan jaringan LAN", en: "Switching and LAN" },
             desc: { id: "Instalasi, konfigurasi, dan pemeliharaan router, switch, access point, serta pengkabelan jaringan.", en: "Installing, configuring, and maintaining routers, switches, access points, and network cabling." } },
     srv:  { code: "SRV", title: { id: "Windows Server", en: "Windows Server" },
