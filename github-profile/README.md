@@ -7,7 +7,7 @@
 I support people, endpoints, and infrastructure—then turn recurring technical problems into practical, documented solutions.
 
 [![Portfolio](https://img.shields.io/badge/Portfolio-perdiruhiyat.github.io-111827?style=for-the-badge&logo=githubpages)](https://perdiruhiyat.github.io/)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Perdi_Ruhiyat-0A66C2?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/perdi-ruhiyat/)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Perdi_Ruhiyat-0A66C2?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/perdiruhiyat)
 [![Email](https://img.shields.io/badge/Email-perdiruhiyat%40gmail.com-EA4335?style=for-the-badge&logo=gmail)](mailto:perdiruhiyat@gmail.com)
 
 </div>
