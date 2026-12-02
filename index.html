@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=5">
+  <link rel="stylesheet" href="assets/css/style.css?v=6">
   <script>
     /* Pilih bahasa sebelum halaman tampil, supaya tidak berkedip */
     (function () {
@@ -311,6 +311,28 @@
 
           <article class="proj">
             <button class="proj-head" type="button" aria-expanded="false">
+              <span class="proj-title" data-i18n="p4.title">Migrasi infrastruktur routing MikroTik</span>
+              <span class="proj-kind" data-i18n="p4.kind">RouterOS 6 ke 7, static ke OSPF</span>
+              <span class="proj-icon" aria-hidden="true"></span>
+            </button>
+            <div class="proj-panel" hidden>
+              <div class="proj-inner">
+                <div class="shift">
+                  <div class="shift-row"><span class="from">RouterOS v6</span><span class="arrow" aria-hidden="true"></span><span class="to">RouterOS v7</span></div>
+                  <div class="shift-row"><span class="from">Static routing</span><span class="arrow" aria-hidden="true"></span><span class="to">Dynamic routing (OSPF)</span></div>
+                </div>
+                <ul class="proj-list">
+                  <li data-i18n="p4.l0">Menguji sendiri seluruh proses migrasi di lingkungan simulasi, lalu menerapkannya di kantor pusat dan semua kantor cabang.</li>
+                  <li data-i18n="p4.l1">Upgrade MikroTik RouterOS dari versi 6 ke versi 7 sebagai bagian dari peningkatan jaringan perusahaan. Upgrade ini juga jadi syarat migrasi VPN ke WireGuard, yang baru tersedia di RouterOS v7.</li>
+                  <li data-i18n="p4.l2">Migrasi routing dari static ke OSPF untuk pengelolaan rute yang lebih efisien, skalabel, dan andal.</li>
+                  <li data-i18n="p4.l3">Konfigurasi parameter OSPF dan validasi konektivitas antarlokasi setelah migrasi.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <article class="proj">
+            <button class="proj-head" type="button" aria-expanded="false">
               <span class="proj-title" data-i18n="p3.title">Migrasi VPN site-to-site</span>
               <span class="proj-kind" data-i18n="p3.kind">2022, L2TP ke WireGuard, MikroTik RouterOS</span>
               <span class="proj-icon" aria-hidden="true"></span>
@@ -328,31 +350,9 @@
                 </div>
                 <ul class="proj-list">
                   <li data-i18n="p3.l1">Merancang dan menguji sendiri konfigurasinya di lingkungan simulasi sebelum diterapkan ke jaringan produksi.</li>
-                  <li data-i18n="p3.l2">Memigrasikan VPN site-to-site dari L2TP ke WireGuard di MikroTik RouterOS untuk semua kantor cabang: Surabaya, Bandung, dan Semarang.</li>
+                  <li data-i18n="p3.l2">Memigrasikan VPN site-to-site dari L2TP ke WireGuard di MikroTik RouterOS untuk semua kantor cabang: Surabaya, Bandung, dan Semarang, setelah semua router di-upgrade ke RouterOS v7.</li>
                   <li data-i18n="p3.l3">Konfigurasi tunnel, peer, dan routing agar komunikasi antarlokasi aman dan stabil.</li>
                   <li data-i18n="p3.l4">Uji konektivitas end-to-end dan validasi konfigurasi supaya migrasi tidak mengganggu operasional.</li>
-                </ul>
-              </div>
-            </div>
-          </article>
-
-          <article class="proj">
-            <button class="proj-head" type="button" aria-expanded="false">
-              <span class="proj-title" data-i18n="p4.title">Migrasi infrastruktur routing MikroTik</span>
-              <span class="proj-kind" data-i18n="p4.kind">RouterOS 6 ke 7, static ke OSPF</span>
-              <span class="proj-icon" aria-hidden="true"></span>
-            </button>
-            <div class="proj-panel" hidden>
-              <div class="proj-inner">
-                <div class="shift">
-                  <div class="shift-row"><span class="from">RouterOS v6</span><span class="arrow" aria-hidden="true"></span><span class="to">RouterOS v7</span></div>
-                  <div class="shift-row"><span class="from">Static routing</span><span class="arrow" aria-hidden="true"></span><span class="to">Dynamic routing (OSPF)</span></div>
-                </div>
-                <ul class="proj-list">
-                  <li data-i18n="p4.l0">Menguji sendiri seluruh proses migrasi di lingkungan simulasi, lalu menerapkannya di kantor pusat dan semua kantor cabang.</li>
-                  <li data-i18n="p4.l1">Upgrade MikroTik RouterOS dari versi 6 ke versi 7 sebagai bagian dari peningkatan jaringan perusahaan.</li>
-                  <li data-i18n="p4.l2">Migrasi routing dari static ke OSPF untuk pengelolaan rute yang lebih efisien, skalabel, dan andal.</li>
-                  <li data-i18n="p4.l3">Konfigurasi parameter OSPF dan validasi konektivitas antarlokasi setelah migrasi.</li>
                 </ul>
               </div>
             </div>
@@ -487,7 +487,7 @@
     </section>
   </main>
 
-  <script src="assets/js/i18n.js?v=5" defer></script>
-  <script src="assets/js/main.js?v=5" defer></script>
+  <script src="assets/js/i18n.js?v=6" defer></script>
+  <script src="assets/js/main.js?v=6" defer></script>
 </body>
 </html>
