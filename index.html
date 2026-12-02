@@ -8,44 +8,68 @@
   <meta name="theme-color" content="#000000">
   <link rel="canonical" href="https://perdiruhiyat.github.io/">
   <meta property="og:title" content="Perdi Ruhiyat — IT Support Technician">
-  <meta property="og:description" content="Jaringan, server, CCTV, VoIP, dan infrastruktur IT yang tetap menyala.">
+  <meta property="og:description" content="Network, server, CCTV, VoIP, and IT infrastructure that stays up. Jaringan, server, dan infrastruktur IT yang tetap menyala.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://perdiruhiyat.github.io/">
+  <meta property="og:image" content="https://perdiruhiyat.github.io/assets/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Crect x='8' y='11' width='16' height='12' fill='none' stroke='%23fff' stroke-width='2'/%3E%3Crect x='12' y='8' width='8' height='4' fill='%23fff'/%3E%3Ccircle cx='25' cy='7' r='3' fill='%23FFB020'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    /* Pilih bahasa sebelum halaman tampil, supaya tidak berkedip */
+    (function () {
+      var q = new URLSearchParams(location.search).get("lang");
+      var saved = null;
+      try { saved = localStorage.getItem("lang"); } catch (e) {}
+      var nav = (navigator.language || "id").toLowerCase();
+      var lang = (q === "en" || q === "id") ? q : (saved || (nav.indexOf("id") === 0 || nav.indexOf("ms") === 0 ? "id" : "en"));
+      document.documentElement.setAttribute("data-lang", lang);
+    })();
+  </script>
 </head>
 <body>
-  <a class="skip" href="#profil">Lewati ke konten</a>
+  <a class="skip" href="#profil" data-i18n="skip">Lewati ke konten</a>
 
-  <!-- Kabel progres di sisi kiri: menyala mengikuti scroll -->
-  <nav class="cable" aria-label="Navigasi bagian">
+  <!-- Kabel progres di sisi kiri -->
+  <nav class="cable" aria-label="Section navigation">
     <span class="cable-line"><span class="cable-fill"></span></span>
-    <a class="cable-node" href="#top" data-target="top"><span>Awal</span></a>
-    <a class="cable-node" href="#profil" data-target="profil"><span>Profil</span></a>
-    <a class="cable-node" href="#pengalaman" data-target="pengalaman"><span>Pengalaman</span></a>
-    <a class="cable-node" href="#proyek" data-target="proyek"><span>Proyek</span></a>
-    <a class="cable-node" href="#kompetensi" data-target="kompetensi"><span>Kompetensi</span></a>
-    <a class="cable-node" href="#pendidikan" data-target="pendidikan"><span>Pendidikan</span></a>
-    <a class="cable-node" href="#kontak" data-target="kontak"><span>Kontak</span></a>
+    <a class="cable-node" href="#top" data-target="top"><span data-i18n="nav.top">Awal</span></a>
+    <a class="cable-node" href="#profil" data-target="profil"><span data-i18n="nav.profile">Profil</span></a>
+    <a class="cable-node" href="#pengalaman" data-target="pengalaman"><span data-i18n="nav.exp">Pengalaman</span></a>
+    <a class="cable-node" href="#topologi" data-target="topologi"><span data-i18n="nav.topo">Topologi</span></a>
+    <a class="cable-node" href="#proyek" data-target="proyek"><span data-i18n="nav.proj">Proyek</span></a>
+    <a class="cable-node" href="#dokumentasi" data-target="dokumentasi"><span data-i18n="nav.docs">Dokumentasi</span></a>
+    <a class="cable-node" href="#kompetensi" data-target="kompetensi"><span data-i18n="nav.skills">Kompetensi</span></a>
+    <a class="cable-node" href="#pendidikan" data-target="pendidikan"><span data-i18n="nav.edu">Pendidikan</span></a>
+    <a class="cable-node" href="#kontak" data-target="kontak"><span data-i18n="nav.contact">Kontak</span></a>
   </nav>
 
   <header class="bar">
     <a class="bar-name" href="#top">Perdi Ruhiyat</a>
-    <button class="bar-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <div class="bar-right">
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" class="lang-btn" data-set-lang="id" aria-pressed="true">ID</button>
+        <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="false">EN</button>
+        <span class="lang-knob" aria-hidden="true"></span>
+      </div>
+      <button class="bar-toggle" type="button" aria-expanded="false" aria-controls="menu" data-i18n="menu.open">Menu</button>
+    </div>
     <div class="bar-links" id="menu">
-      <a href="#pengalaman">Pengalaman</a>
-      <a href="#proyek">Proyek</a>
-      <a href="#kompetensi">Kompetensi</a>
-      <a href="#kontak">Kontak</a>
-      <a class="bar-cv" href="assets/documents/Perdi_Ruhiyat_CV_ID.pdf" target="_blank" rel="noopener">Unduh CV</a>
+      <a href="#pengalaman" data-i18n="nav.exp">Pengalaman</a>
+      <a href="#proyek" data-i18n="nav.proj">Proyek</a>
+      <a href="#kompetensi" data-i18n="nav.skills">Kompetensi</a>
+      <a href="#kontak" data-i18n="nav.contact">Kontak</a>
+      <a class="bar-cv" href="assets/documents/Perdi_Ruhiyat_CV_ID.pdf" data-cv target="_blank" rel="noopener" data-i18n="cv.short">Unduh CV</a>
     </div>
   </header>
 
   <main>
-    <!-- HERO: faceplate switch -->
+    <!-- HERO -->
     <section class="hero" id="top" data-section>
       <div class="hero-inner">
         <div class="hero-text">
@@ -53,20 +77,20 @@
             <span class="line"><span class="word">Perdi</span></span>
             <span class="line"><span class="word">Ruhiyat</span></span>
           </h1>
-          <p class="hero-role">IT Support Technician di Padalarang, Bandung Barat. Lebih dari lima tahun menjaga komputer, jaringan, server, CCTV, dan telepon kantor tetap berjalan.</p>
+          <p class="hero-role" data-i18n="hero.role">IT Support Technician di Padalarang, Bandung Barat. Lebih dari lima tahun menjaga komputer, jaringan, server, CCTV, dan telepon kantor tetap berjalan.</p>
           <div class="hero-actions">
-            <a class="btn btn-light" href="#kontak">Hubungi saya</a>
-            <a class="btn btn-ghost" href="#proyek">Lihat proyek</a>
+            <a class="btn btn-light" href="#kontak" data-i18n="hero.contact">Hubungi saya</a>
+            <a class="btn btn-ghost" href="#proyek" data-i18n="hero.projects">Lihat proyek</a>
           </div>
         </div>
 
-        <figure class="hero-photo">
+        <figure class="hero-photo" tabindex="0">
           <img class="photo-dither" src="assets/img/photo-dither.png" alt="" width="340" height="544">
-          <img class="photo-real" src="assets/img/photo.png" alt="Foto Perdi Ruhiyat" width="170" height="272">
+          <img class="photo-real" src="assets/img/photo.png" alt="Perdi Ruhiyat" width="170" height="272">
         </figure>
       </div>
 
-      <div class="switch" aria-label="Ilustrasi switch jaringan 48 port">
+      <div class="switch">
         <div class="switch-plate">
           <div class="switch-brand">
             <strong>PR-48</strong>
@@ -74,7 +98,7 @@
           </div>
           <div class="switch-ports" id="ports" aria-hidden="true"></div>
           <div class="switch-uptime">
-            <span class="uptime-label">Uptime sejak Sep 2021</span>
+            <span class="uptime-label" data-i18n="hero.uptime">Uptime sejak Sep 2021</span>
             <span class="uptime-value" id="uptime">—</span>
           </div>
         </div>
@@ -84,16 +108,16 @@
     <!-- PROFIL -->
     <section class="sec sec-profil" id="profil" data-section>
       <div class="wrap">
-        <h2 class="sec-title">Profil</h2>
-        <p class="lede">Saya mengurus hal yang baru terasa penting saat berhenti bekerja: jaringan, server, perangkat kerja, dan sistem pendukung kantor.</p>
+        <h2 class="sec-title" data-i18n="profile.title">Profil</h2>
+        <p class="lede" data-i18n="profile.lede">Saya mengurus hal yang baru terasa penting saat berhenti bekerja: jaringan, server, perangkat kerja, dan sistem pendukung kantor.</p>
         <div class="profil-body">
-          <p>IT Support Technician dengan pengalaman lebih dari 5 tahun dalam memberikan dukungan teknis, memelihara infrastruktur IT, serta menangani permasalahan perangkat keras, perangkat lunak, dan jaringan di lingkungan perusahaan.</p>
-          <p>Berpengalaman dalam instalasi dan konfigurasi perangkat kerja, pengelolaan infrastruktur jaringan, implementasi koneksi VPN site-to-site, serta pembangunan infrastruktur IT untuk operasional perusahaan. Saat ini sedang menempuh S1 Teknik Informatika untuk memperdalam kompetensi di bidang infrastruktur IT, jaringan komputer, dan pengembangan sistem.</p>
+          <p data-i18n="profile.p1">IT Support Technician dengan pengalaman lebih dari 5 tahun dalam memberikan dukungan teknis, memelihara infrastruktur IT, serta menangani permasalahan perangkat keras, perangkat lunak, dan jaringan di lingkungan perusahaan.</p>
+          <p data-i18n="profile.p2">Berpengalaman dalam instalasi dan konfigurasi perangkat kerja, pengelolaan infrastruktur jaringan, implementasi koneksi VPN site-to-site, serta pembangunan infrastruktur IT untuk operasional perusahaan. Saat ini sedang menempuh S1 Teknik Informatika untuk memperdalam kompetensi di bidang infrastruktur IT, jaringan komputer, dan pengembangan sistem.</p>
         </div>
         <dl class="facts">
-          <div><dt>Domisili</dt><dd>Padalarang, Bandung Barat</dd></div>
-          <div><dt>Sekarang</dt><dd>PT. Lotus Lingga Pratama</dd></div>
-          <div><dt>Kuliah</dt><dd>Teknik Informatika, Universitas Teknologi Bandung</dd></div>
+          <div><dt data-i18n="facts.home">Domisili</dt><dd>Padalarang, Bandung Barat</dd></div>
+          <div><dt data-i18n="facts.now">Sekarang</dt><dd>PT. Lotus Lingga Pratama</dd></div>
+          <div><dt data-i18n="facts.study">Kuliah</dt><dd data-i18n="facts.studyv">Teknik Informatika, Universitas Teknologi Bandung</dd></div>
         </dl>
       </div>
     </section>
@@ -101,44 +125,44 @@
     <!-- PENGALAMAN -->
     <section class="sec sec-exp" id="pengalaman" data-section>
       <div class="wrap">
-        <h2 class="sec-title">Pengalaman kerja</h2>
+        <h2 class="sec-title" data-i18n="exp.title">Pengalaman kerja</h2>
 
         <ol class="timeline">
           <li class="job">
             <div class="job-when">
-              <span class="job-date">Sep 2021 — sekarang</span>
+              <span class="job-date" data-i18n="exp.j1.date">Sep 2021 — sekarang</span>
               <span class="job-place">Padalarang, Bandung Barat</span>
             </div>
             <div class="job-body">
               <h3>IT Support Technician</h3>
               <p class="job-co">PT. Lotus Lingga Pratama</p>
               <ul class="duties" data-collapsible data-visible="4">
-                <li>Instalasi, konfigurasi, dan pemeliharaan komputer, laptop, printer, serta perangkat pendukung operasional IT.</li>
-                <li>Troubleshooting perangkat keras, perangkat lunak, dan sistem operasi agar operasional perusahaan tetap lancar.</li>
-                <li>Instalasi, konfigurasi, dan pemeliharaan sistem CCTV berbasis IP serta perangkat pendukung pengawasan.</li>
-                <li>Mengelola infrastruktur jaringan: router, switch, access point, dan perangkat jaringan lainnya.</li>
-                <li>Konfigurasi dan pemeliharaan sistem telepon VoIP/PABX untuk komunikasi internal perusahaan.</li>
-                <li>Mengelola lingkungan virtualisasi untuk layanan dan aplikasi perusahaan.</li>
-                <li>Administrasi Windows Server, termasuk layanan, pengguna, dan konfigurasi sistem.</li>
-                <li>Mengelola penyimpanan data, backup, dan pemulihan data dengan Network Attached Storage (NAS).</li>
-                <li>Monitoring jaringan dan server untuk menjaga ketersediaan, stabilitas, dan performa layanan IT.</li>
+                <li data-i18n="exp.j1.d1">Instalasi, konfigurasi, dan pemeliharaan komputer, laptop, printer, serta perangkat pendukung operasional IT.</li>
+                <li data-i18n="exp.j1.d2">Troubleshooting perangkat keras, perangkat lunak, dan sistem operasi agar operasional perusahaan tetap lancar.</li>
+                <li data-i18n="exp.j1.d3">Instalasi, konfigurasi, dan pemeliharaan sistem CCTV berbasis IP serta perangkat pendukung pengawasan.</li>
+                <li data-i18n="exp.j1.d4">Mengelola infrastruktur jaringan: router, switch, access point, dan perangkat jaringan lainnya.</li>
+                <li data-i18n="exp.j1.d5">Konfigurasi dan pemeliharaan sistem telepon VoIP/PABX untuk komunikasi internal perusahaan.</li>
+                <li data-i18n="exp.j1.d6">Mengelola lingkungan virtualisasi untuk layanan dan aplikasi perusahaan.</li>
+                <li data-i18n="exp.j1.d7">Administrasi Windows Server, termasuk layanan, pengguna, dan konfigurasi sistem.</li>
+                <li data-i18n="exp.j1.d8">Mengelola penyimpanan data, backup, dan pemulihan data dengan Network Attached Storage (NAS).</li>
+                <li data-i18n="exp.j1.d9">Monitoring jaringan dan server untuk menjaga ketersediaan, stabilitas, dan performa layanan IT.</li>
               </ul>
             </div>
           </li>
 
           <li class="job">
             <div class="job-when">
-              <span class="job-date">Jan 2020 — Apr 2020</span>
+              <span class="job-date" data-i18n="exp.j2.date">Jan 2020 — Apr 2020</span>
               <span class="job-place">Jatinangor, Sumedang</span>
             </div>
             <div class="job-body">
               <h3>IT Support Technician Intern</h3>
               <p class="job-co">PT. Adhiloka Shobat Sewita</p>
               <ul class="duties">
-                <li>Membantu tim IT menangani masalah perangkat keras, perangkat lunak, dan jaringan dasar.</li>
-                <li>Mendukung instalasi dan konfigurasi desktop, sistem operasi, dan aplikasi perkantoran.</li>
-                <li>Ikut mengatur jaringan: pengkabelan LAN, pengecekan konektivitas, dan konfigurasi dasar router/switch.</li>
-                <li>Membantu dokumentasi aset IT dan manajemen inventaris.</li>
+                <li data-i18n="exp.j2.d1">Membantu tim IT menangani masalah perangkat keras, perangkat lunak, dan jaringan dasar.</li>
+                <li data-i18n="exp.j2.d2">Mendukung instalasi dan konfigurasi desktop, sistem operasi, dan aplikasi perkantoran.</li>
+                <li data-i18n="exp.j2.d3">Ikut mengatur jaringan: pengkabelan LAN, pengecekan konektivitas, dan konfigurasi dasar router/switch.</li>
+                <li data-i18n="exp.j2.d4">Membantu dokumentasi aset IT dan manajemen inventaris.</li>
               </ul>
             </div>
           </li>
@@ -146,91 +170,169 @@
       </div>
     </section>
 
+    <!-- TOPOLOGI -->
+    <section class="sec sec-topo" id="topologi" data-section>
+      <div class="wrap wrap-wide">
+        <h2 class="sec-title" data-i18n="topo.title">Peta infrastruktur</h2>
+        <p class="sec-note" data-i18n="topo.note">Pilih perangkat untuk melihat apa yang saya kerjakan di sana. Ini gambaran sederhana, bukan peta jaringan perusahaan yang sebenarnya.</p>
+
+        <div class="topo">
+          <div class="topo-scroll">
+            <svg class="topo-svg" viewBox="0 0 1000 520" role="group" aria-label="Network topology">
+              <!-- Area situs -->
+              <rect class="zone" x="20" y="40" width="470" height="450" rx="10"/>
+              <rect class="zone" x="640" y="110" width="340" height="310" rx="10"/>
+              <text class="zone-label" x="40" y="72" data-i18n="topo.hq">Kantor pusat</text>
+              <text class="zone-label" x="660" y="142" data-i18n="topo.br">Kantor cabang</text>
+
+              <!-- Tautan (path id dipakai animasi paket) -->
+              <g class="links">
+                <path id="l-sw-srv" data-a="sw" data-b="srv" d="M250 270 L110 150"/>
+                <path id="l-sw-vm" data-a="sw" data-b="vm" d="M250 270 L250 130"/>
+                <path id="l-sw-nas" data-a="sw" data-b="nas" d="M250 270 L110 270"/>
+                <path id="l-sw-nvr" data-a="sw" data-b="nvr" d="M250 270 L110 390"/>
+                <path id="l-sw-pbx" data-a="sw" data-b="pbx" d="M250 270 L250 420"/>
+                <path id="l-sw-ap" data-a="sw" data-b="ap" d="M250 270 L390 420"/>
+                <path id="l-sw-rmm" data-a="sw" data-b="rmm" d="M250 270 L390 130"/>
+                <path id="l-sw-rtr" data-a="sw" data-b="rtr" d="M250 270 L420 270"/>
+                <path id="l-brtr-bsw" data-a="brtr" data-b="bsw" d="M700 270 L800 270"/>
+                <path id="l-bsw-bcam" data-a="bsw" data-b="bcam" d="M800 270 L920 180"/>
+                <path id="l-bsw-bpc" data-a="bsw" data-b="bpc" d="M800 270 L920 270"/>
+                <path id="l-bsw-btel" data-a="bsw" data-b="btel" d="M800 270 L920 360"/>
+              </g>
+
+              <!-- Tunnel WireGuard -->
+              <g class="tunnel-link" data-node="wg" tabindex="0" role="button" aria-label="WireGuard">
+                <path id="l-wg" d="M420 270 C 520 270, 600 270, 700 270"/>
+                <path class="tunnel-outer" d="M420 262 C 520 262, 600 262, 700 262 M420 278 C 520 278, 600 278, 700 278"/>
+                <rect class="tunnel-hit" x="440" y="248" width="240" height="44" fill="transparent"/>
+                <text class="tunnel-text" x="560" y="246" text-anchor="middle">WireGuard + OSPF</text>
+              </g>
+
+              <!-- Paket bergerak -->
+              <g class="packets" aria-hidden="true">
+                <circle r="4" class="pk pk-led"><animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#l-wg"/></animateMotion></circle>
+                <circle r="4" class="pk pk-led"><animateMotion dur="2.4s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#l-wg"/></animateMotion></circle>
+                <circle r="3" class="pk"><animateMotion dur="1.8s" repeatCount="indefinite"><mpath href="#l-sw-srv"/></animateMotion></circle>
+                <circle r="3" class="pk"><animateMotion dur="2.2s" repeatCount="indefinite"><mpath href="#l-sw-nvr"/></animateMotion></circle>
+                <circle r="3" class="pk"><animateMotion dur="2s" repeatCount="indefinite"><mpath href="#l-sw-nas"/></animateMotion></circle>
+                <circle r="3" class="pk"><animateMotion dur="1.6s" repeatCount="indefinite"><mpath href="#l-sw-rtr"/></animateMotion></circle>
+                <circle r="3" class="pk"><animateMotion dur="2.6s" repeatCount="indefinite"><mpath href="#l-sw-rmm"/></animateMotion></circle>
+                <circle r="3" class="pk"><animateMotion dur="1.4s" repeatCount="indefinite"><mpath href="#l-brtr-bsw"/></animateMotion></circle>
+                <circle r="3" class="pk"><animateMotion dur="2s" repeatCount="indefinite"><mpath href="#l-bsw-bcam"/></animateMotion></circle>
+              </g>
+
+              <!-- Node -->
+              <g class="nodes">
+                <g class="node node-core" data-node="sw" transform="translate(250 270)"><rect x="-38" y="-24" width="76" height="48" rx="4"/><text class="n-code" y="5">SW</text><text class="n-name" y="44">Core switch</text></g>
+                <g class="node" data-node="srv" transform="translate(110 150)"><rect x="-34" y="-22" width="68" height="44" rx="4"/><text class="n-code" y="5">SRV</text><text class="n-name" y="40">Windows Server</text></g>
+                <g class="node" data-node="vm" transform="translate(250 130)"><rect x="-34" y="-22" width="68" height="44" rx="4"/><text class="n-code" y="5">VM</text><text class="n-name" y="40">Virtualization</text></g>
+                <g class="node" data-node="nas" transform="translate(110 270)"><rect x="-34" y="-22" width="68" height="44" rx="4"/><text class="n-code" y="5">NAS</text><text class="n-name" y="40">Backup</text></g>
+                <g class="node" data-node="nvr" transform="translate(110 390)"><rect x="-34" y="-22" width="68" height="44" rx="4"/><text class="n-code" y="5">CAM</text><text class="n-name" y="40">IP CCTV</text></g>
+                <g class="node" data-node="pbx" transform="translate(250 420)"><rect x="-34" y="-22" width="68" height="44" rx="4"/><text class="n-code" y="5">PBX</text><text class="n-name" y="40">VoIP/PABX</text></g>
+                <g class="node" data-node="ap" transform="translate(390 420)"><rect x="-34" y="-22" width="68" height="44" rx="4"/><text class="n-code" y="5">AP</text><text class="n-name" y="40">Wi-Fi &amp; PC</text></g>
+                <g class="node" data-node="rmm" transform="translate(390 130)"><rect x="-34" y="-22" width="68" height="44" rx="4"/><text class="n-code" y="5">RMM</text><text class="n-name" y="40">Tactical RMM</text></g>
+                <g class="node node-core" data-node="rtr" transform="translate(420 270)"><rect x="-38" y="-24" width="76" height="48" rx="4"/><text class="n-code" y="5">RTR</text><text class="n-name" y="44">MikroTik</text></g>
+                <g class="node node-core" data-node="brtr" transform="translate(700 270)"><rect x="-38" y="-24" width="76" height="48" rx="4"/><text class="n-code" y="5">RTR</text><text class="n-name" y="44">MikroTik</text></g>
+                <g class="node" data-node="bsw" transform="translate(800 270)"><rect x="-34" y="-22" width="68" height="44" rx="4"/><text class="n-code" y="5">SW</text><text class="n-name" y="40">Switch</text></g>
+                <g class="node" data-node="bcam" transform="translate(920 180)"><rect x="-34" y="-22" width="68" height="44" rx="4"/><text class="n-code" y="5">CAM ×12</text><text class="n-name" y="40">IP CCTV</text></g>
+                <g class="node" data-node="bpc" transform="translate(920 270)"><rect x="-34" y="-22" width="68" height="44" rx="4"/><text class="n-code" y="5">PC ×3</text><text class="n-name" y="40">Desktop</text></g>
+                <g class="node" data-node="btel" transform="translate(920 360)"><rect x="-34" y="-22" width="68" height="44" rx="4"/><text class="n-code" y="5">TEL ×5</text><text class="n-name" y="40">IP Phone</text></g>
+              </g>
+            </svg>
+          </div>
+          <p class="topo-hint" data-i18n="topo.swipe">Geser ke samping untuk melihat seluruh peta.</p>
+
+          <aside class="topo-info" aria-live="polite">
+            <span class="topo-info-code" id="topo-code">RTR</span>
+            <h3 class="topo-info-title" id="topo-title">MikroTik RouterOS</h3>
+            <p class="topo-info-desc" id="topo-desc"></p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
     <!-- PROYEK -->
     <section class="sec sec-proj" id="proyek" data-section>
       <div class="wrap">
-        <h2 class="sec-title">Proyek</h2>
-        <p class="sec-note">Klik proyek untuk melihat detailnya.</p>
+        <h2 class="sec-title" data-i18n="proj.title">Proyek</h2>
+        <p class="sec-note" data-i18n="proj.note">Klik proyek untuk melihat detailnya.</p>
 
         <div class="projects">
-          <!-- 1 -->
           <article class="proj is-open">
             <button class="proj-head" type="button" aria-expanded="true">
-              <span class="proj-title">Setup infrastruktur IT pabrik baru</span>
-              <span class="proj-kind">Pembangunan dari nol</span>
+              <span class="proj-title" data-i18n="p1.title">Setup infrastruktur IT pabrik baru</span>
+              <span class="proj-kind" data-i18n="p.scratch">Pembangunan dari nol</span>
               <span class="proj-icon" aria-hidden="true"></span>
             </button>
             <div class="proj-panel">
               <div class="proj-inner">
                 <div class="inventory">
-                  <div class="inv"><span class="inv-n" data-count="250">250</span><span class="inv-l">unit CCTV</span></div>
-                  <div class="inv"><span class="inv-n" data-count="180">180</span><span class="inv-l">unit komputer</span></div>
-                  <div class="inv"><span class="inv-n" data-count="50">50</span><span class="inv-l">telepon internal PABX</span></div>
-                  <div class="inv"><span class="inv-n" data-count="12">12</span><span class="inv-l">unit akses kontrol</span></div>
+                  <div class="inv"><span class="inv-n" data-count="250">250</span><span class="inv-l" data-i18n="inv.cctv">unit CCTV</span></div>
+                  <div class="inv"><span class="inv-n" data-count="180">180</span><span class="inv-l" data-i18n="inv.pc">unit komputer</span></div>
+                  <div class="inv"><span class="inv-n" data-count="50">50</span><span class="inv-l" data-i18n="inv.pabx">telepon internal PABX</span></div>
+                  <div class="inv"><span class="inv-n" data-count="12">12</span><span class="inv-l" data-i18n="inv.acc">unit akses kontrol</span></div>
                 </div>
                 <ul class="proj-list">
-                  <li>Berpartisipasi membangun infrastruktur IT dari awal untuk operasional pabrik.</li>
-                  <li>Instalasi dan konfigurasi CCTV, komputer, akses kontrol, dan telepon internal.</li>
-                  <li>Membangun dan memastikan kesiapan jaringan LAN serta konektivitas internet.</li>
+                  <li data-i18n="p1.l1">Berpartisipasi membangun infrastruktur IT dari awal untuk operasional pabrik.</li>
+                  <li data-i18n="p1.l2">Instalasi dan konfigurasi CCTV, komputer, akses kontrol, dan telepon internal.</li>
+                  <li data-i18n="p1.l3">Membangun dan memastikan kesiapan jaringan LAN serta konektivitas internet.</li>
                 </ul>
               </div>
             </div>
           </article>
 
-          <!-- 2 -->
           <article class="proj">
             <button class="proj-head" type="button" aria-expanded="false">
-              <span class="proj-title">Setup infrastruktur IT kantor cabang</span>
-              <span class="proj-kind">Pembangunan dari nol</span>
+              <span class="proj-title" data-i18n="p2.title">Setup infrastruktur IT kantor cabang</span>
+              <span class="proj-kind" data-i18n="p.scratch">Pembangunan dari nol</span>
               <span class="proj-icon" aria-hidden="true"></span>
             </button>
             <div class="proj-panel" hidden>
               <div class="proj-inner">
                 <div class="inventory">
-                  <div class="inv"><span class="inv-n" data-count="12">12</span><span class="inv-l">unit CCTV</span></div>
+                  <div class="inv"><span class="inv-n" data-count="12">12</span><span class="inv-l" data-i18n="inv.cctv">unit CCTV</span></div>
                   <div class="inv"><span class="inv-n" data-count="5">5</span><span class="inv-l">IP Phone</span></div>
-                  <div class="inv"><span class="inv-n" data-count="3">3</span><span class="inv-l">unit komputer</span></div>
+                  <div class="inv"><span class="inv-n" data-count="3">3</span><span class="inv-l" data-i18n="inv.pc">unit komputer</span></div>
                 </div>
                 <ul class="proj-list">
-                  <li>Berpartisipasi membangun infrastruktur IT dari awal untuk operasional kantor cabang.</li>
-                  <li>Membangun dan mengelola jaringan LAN serta konektivitas internet.</li>
+                  <li data-i18n="p2.l1">Berpartisipasi membangun infrastruktur IT dari awal untuk operasional kantor cabang.</li>
+                  <li data-i18n="p2.l2">Membangun dan mengelola jaringan LAN serta konektivitas internet.</li>
                 </ul>
               </div>
             </div>
           </article>
 
-          <!-- 3 -->
           <article class="proj">
             <button class="proj-head" type="button" aria-expanded="false">
-              <span class="proj-title">Migrasi VPN site-to-site</span>
-              <span class="proj-kind">L2TP ke WireGuard, MikroTik RouterOS</span>
+              <span class="proj-title" data-i18n="p3.title">Migrasi VPN site-to-site</span>
+              <span class="proj-kind" data-i18n="p3.kind">L2TP ke WireGuard, MikroTik RouterOS</span>
               <span class="proj-icon" aria-hidden="true"></span>
             </button>
             <div class="proj-panel" hidden>
               <div class="proj-inner">
-                <div class="tunnel" aria-label="Kantor pusat terhubung ke kantor cabang lewat tunnel WireGuard">
-                  <div class="site"><span class="site-box"></span><span>Kantor pusat</span></div>
+                <div class="tunnel">
+                  <div class="site"><span class="site-box"></span><span data-i18n="topo.hq">Kantor pusat</span></div>
                   <div class="tunnel-pipe">
                     <span class="tunnel-old">L2TP</span>
                     <span class="tunnel-new">WireGuard</span>
                     <i class="pkt"></i><i class="pkt"></i><i class="pkt"></i>
                   </div>
-                  <div class="site"><span class="site-box"></span><span>Kantor cabang</span></div>
+                  <div class="site"><span class="site-box"></span><span data-i18n="topo.br">Kantor cabang</span></div>
                 </div>
                 <ul class="proj-list">
-                  <li>Migrasi koneksi VPN antara kantor pusat dan cabang dari L2TP ke WireGuard di MikroTik RouterOS.</li>
-                  <li>Konfigurasi tunnel, peer, dan routing agar komunikasi antarlokasi aman dan stabil.</li>
-                  <li>Uji konektivitas end-to-end dan validasi konfigurasi supaya migrasi tidak mengganggu operasional.</li>
+                  <li data-i18n="p3.l1">Migrasi koneksi VPN antara kantor pusat dan cabang dari L2TP ke WireGuard di MikroTik RouterOS.</li>
+                  <li data-i18n="p3.l2">Konfigurasi tunnel, peer, dan routing agar komunikasi antarlokasi aman dan stabil.</li>
+                  <li data-i18n="p3.l3">Uji konektivitas end-to-end dan validasi konfigurasi supaya migrasi tidak mengganggu operasional.</li>
                 </ul>
               </div>
             </div>
           </article>
 
-          <!-- 4 -->
           <article class="proj">
             <button class="proj-head" type="button" aria-expanded="false">
-              <span class="proj-title">Migrasi infrastruktur routing MikroTik</span>
-              <span class="proj-kind">RouterOS 6 ke 7, static ke OSPF</span>
+              <span class="proj-title" data-i18n="p4.title">Migrasi infrastruktur routing MikroTik</span>
+              <span class="proj-kind" data-i18n="p4.kind">RouterOS 6 ke 7, static ke OSPF</span>
               <span class="proj-icon" aria-hidden="true"></span>
             </button>
             <div class="proj-panel" hidden>
@@ -240,18 +342,17 @@
                   <div class="shift-row"><span class="from">Static routing</span><span class="arrow" aria-hidden="true"></span><span class="to">Dynamic routing (OSPF)</span></div>
                 </div>
                 <ul class="proj-list">
-                  <li>Upgrade MikroTik RouterOS dari versi 6 ke versi 7 sebagai bagian dari peningkatan jaringan perusahaan.</li>
-                  <li>Migrasi routing dari static ke OSPF untuk pengelolaan rute yang lebih efisien, skalabel, dan andal.</li>
-                  <li>Konfigurasi parameter OSPF dan validasi konektivitas antarlokasi setelah migrasi.</li>
+                  <li data-i18n="p4.l1">Upgrade MikroTik RouterOS dari versi 6 ke versi 7 sebagai bagian dari peningkatan jaringan perusahaan.</li>
+                  <li data-i18n="p4.l2">Migrasi routing dari static ke OSPF untuk pengelolaan rute yang lebih efisien, skalabel, dan andal.</li>
+                  <li data-i18n="p4.l3">Konfigurasi parameter OSPF dan validasi konektivitas antarlokasi setelah migrasi.</li>
                 </ul>
               </div>
             </div>
           </article>
 
-          <!-- 5 -->
           <article class="proj">
             <button class="proj-head" type="button" aria-expanded="false">
-              <span class="proj-title">Implementasi Remote Monitoring &amp; Management</span>
+              <span class="proj-title" data-i18n="p5.title">Implementasi Remote Monitoring &amp; Management</span>
               <span class="proj-kind">Tactical RMM</span>
               <span class="proj-icon" aria-hidden="true"></span>
             </button>
@@ -262,9 +363,9 @@
                   <div class="rmm-nodes"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
                 </div>
                 <ul class="proj-list">
-                  <li>Menerapkan Tactical RMM untuk mengelola perangkat secara terpusat.</li>
-                  <li>Mendukung remote troubleshooting, pembaruan sistem, dan pemeliharaan perangkat.</li>
-                  <li>Monitoring perangkat untuk menekan downtime dan mempercepat penanganan insiden.</li>
+                  <li data-i18n="p5.l1">Menerapkan Tactical RMM untuk mengelola perangkat secara terpusat.</li>
+                  <li data-i18n="p5.l2">Mendukung remote troubleshooting, pembaruan sistem, dan pemeliharaan perangkat.</li>
+                  <li data-i18n="p5.l3">Monitoring perangkat untuk menekan downtime dan mempercepat penanganan insiden.</li>
                 </ul>
               </div>
             </div>
@@ -273,37 +374,97 @@
       </div>
     </section>
 
-    <!-- KOMPETENSI: rack -->
+    <!-- DOKUMENTASI: foto di assets/img/work/ akan otomatis tampil.
+         Nama file: rack.jpg, cctv.jpg, server.jpg, pabx.jpg, cabang.jpg, lapangan.jpg -->
+    <section class="sec sec-docs" id="dokumentasi" data-section>
+      <div class="wrap wrap-wide">
+        <h2 class="sec-title" data-i18n="docs.title">Dokumentasi lapangan</h2>
+        <p class="sec-note" data-i18n="docs.note">Foto dari pekerjaan sehari-hari. Arahkan kursor untuk melihat warna aslinya, klik untuk memperbesar.</p>
+
+        <div class="gallery">
+          <figure class="shot shot-lg">
+            <button type="button" class="shot-frame" data-i18n-aria="docs.open">
+              <img src="assets/img/work/rack.jpg" alt="" loading="lazy" data-i18n-alt="docs.c1">
+              <span class="shot-empty" aria-hidden="true"><span data-i18n="docs.soon">Foto menyusul</span></span>
+            </button>
+            <figcaption data-i18n="docs.c1">Rack server dan cable management</figcaption>
+          </figure>
+          <figure class="shot">
+            <button type="button" class="shot-frame" data-i18n-aria="docs.open">
+              <img src="assets/img/work/cctv.jpg" alt="" loading="lazy" data-i18n-alt="docs.c2">
+              <span class="shot-empty" aria-hidden="true"><span data-i18n="docs.soon">Foto menyusul</span></span>
+            </button>
+            <figcaption data-i18n="docs.c2">Instalasi CCTV IP di pabrik baru</figcaption>
+          </figure>
+          <figure class="shot">
+            <button type="button" class="shot-frame" data-i18n-aria="docs.open">
+              <img src="assets/img/work/server.jpg" alt="" loading="lazy" data-i18n-alt="docs.c3">
+              <span class="shot-empty" aria-hidden="true"><span data-i18n="docs.soon">Foto menyusul</span></span>
+            </button>
+            <figcaption data-i18n="docs.c3">Server, NAS, dan perangkat jaringan</figcaption>
+          </figure>
+          <figure class="shot">
+            <button type="button" class="shot-frame" data-i18n-aria="docs.open">
+              <img src="assets/img/work/pabx.jpg" alt="" loading="lazy" data-i18n-alt="docs.c4">
+              <span class="shot-empty" aria-hidden="true"><span data-i18n="docs.soon">Foto menyusul</span></span>
+            </button>
+            <figcaption data-i18n="docs.c4">Sistem telepon VoIP/PABX</figcaption>
+          </figure>
+          <figure class="shot">
+            <button type="button" class="shot-frame" data-i18n-aria="docs.open">
+              <img src="assets/img/work/cabang.jpg" alt="" loading="lazy" data-i18n-alt="docs.c5">
+              <span class="shot-empty" aria-hidden="true"><span data-i18n="docs.soon">Foto menyusul</span></span>
+            </button>
+            <figcaption data-i18n="docs.c5">Setup kantor cabang</figcaption>
+          </figure>
+          <figure class="shot">
+            <button type="button" class="shot-frame" data-i18n-aria="docs.open">
+              <img src="assets/img/work/lapangan.jpg" alt="" loading="lazy" data-i18n-alt="docs.c6">
+              <span class="shot-empty" aria-hidden="true"><span data-i18n="docs.soon">Foto menyusul</span></span>
+            </button>
+            <figcaption data-i18n="docs.c6">Saat bekerja di lapangan</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <dialog class="lightbox" id="lightbox">
+        <form method="dialog"><button class="lightbox-close" data-i18n="docs.close">Tutup</button></form>
+        <img id="lightbox-img" alt="">
+        <p id="lightbox-cap"></p>
+      </dialog>
+    </section>
+
+    <!-- KOMPETENSI -->
     <section class="sec sec-skill" id="kompetensi" data-section>
       <div class="wrap">
-        <h2 class="sec-title">Kompetensi teknis</h2>
-        <p class="sec-note">Empat bidang, disusun seperti rack server.</p>
+        <h2 class="sec-title" data-i18n="skills.title">Kompetensi teknis</h2>
+        <p class="sec-note" data-i18n="skills.note">Empat bidang, disusun seperti rack server.</p>
 
         <div class="rack">
           <div class="rack-unit">
             <span class="screw"></span><span class="screw"></span>
-            <h3 class="ru-name">IT Support &amp; dukungan teknis</h3>
+            <h3 class="ru-name" data-i18n="sk.g1">IT Support &amp; dukungan teknis</h3>
             <ul class="ru-ports">
-              <li>Troubleshooting hardware &amp; software</li>
-              <li>Instalasi &amp; konfigurasi sistem operasi</li>
-              <li>Deployment &amp; maintenance perangkat IT</li>
-              <li>Helpdesk onsite &amp; remote</li>
+              <li data-i18n="sk.g1a">Troubleshooting hardware &amp; software</li>
+              <li data-i18n="sk.g1b">Instalasi &amp; konfigurasi sistem operasi</li>
+              <li data-i18n="sk.g1c">Deployment &amp; maintenance perangkat IT</li>
+              <li data-i18n="sk.g1d">Helpdesk onsite &amp; remote</li>
             </ul>
           </div>
           <div class="rack-unit">
             <span class="screw"></span><span class="screw"></span>
-            <h3 class="ru-name">Infrastruktur &amp; jaringan</h3>
+            <h3 class="ru-name" data-i18n="sk.g2">Infrastruktur &amp; jaringan</h3>
             <ul class="ru-ports">
               <li>LAN/WAN &amp; wireless networking</li>
               <li>Routing &amp; switching</li>
-              <li>VPN site-to-site</li>
+              <li>Site-to-site VPN</li>
               <li>Network monitoring</li>
               <li>Network cabling</li>
             </ul>
           </div>
           <div class="rack-unit">
             <span class="screw"></span><span class="screw"></span>
-            <h3 class="ru-name">Server &amp; infrastruktur</h3>
+            <h3 class="ru-name" data-i18n="sk.g3">Server &amp; infrastruktur</h3>
             <ul class="ru-ports">
               <li>Windows Server administration</li>
               <li>Virtualization</li>
@@ -312,12 +473,12 @@
           </div>
           <div class="rack-unit">
             <span class="screw"></span><span class="screw"></span>
-            <h3 class="ru-name">Sistem pendukung</h3>
+            <h3 class="ru-name" data-i18n="sk.g4">Sistem pendukung</h3>
             <ul class="ru-ports">
-              <li>Instalasi &amp; konfigurasi CCTV</li>
-              <li>Sistem telepon VoIP/PABX</li>
-              <li>Dokumentasi teknis</li>
-              <li>Monitoring &amp; preventive maintenance</li>
+              <li data-i18n="sk.g4a">Instalasi &amp; konfigurasi CCTV</li>
+              <li data-i18n="sk.g4b">Sistem telepon VoIP/PABX</li>
+              <li data-i18n="sk.g4c">Dokumentasi teknis</li>
+              <li data-i18n="sk.g4d">Monitoring &amp; preventive maintenance</li>
             </ul>
           </div>
         </div>
@@ -327,20 +488,20 @@
     <!-- PENDIDIKAN -->
     <section class="sec sec-edu" id="pendidikan" data-section>
       <div class="wrap">
-        <h2 class="sec-title">Pendidikan</h2>
+        <h2 class="sec-title" data-i18n="edu.title">Pendidikan</h2>
         <ol class="edu">
           <li>
-            <span class="edu-date">Sep 2023 — sekarang</span>
+            <span class="edu-date" data-i18n="edu.d1">Sep 2023 — sekarang</span>
             <div>
               <h3>Universitas Teknologi Bandung</h3>
-              <p>S1 Teknik Informatika, Bandung</p>
+              <p data-i18n="edu.s1">S1 Teknik Informatika, Bandung</p>
             </div>
           </li>
           <li>
             <span class="edu-date">2018 — 2021</span>
             <div>
               <h3>SMKN 4 Padalarang</h3>
-              <p>Teknik Komputer dan Jaringan, Bandung Barat</p>
+              <p data-i18n="edu.s2">Teknik Komputer dan Jaringan, Bandung Barat</p>
             </div>
           </li>
         </ol>
@@ -350,34 +511,35 @@
     <!-- GITHUB -->
     <section class="sec sec-gh" id="github">
       <div class="wrap">
-        <h2 class="sec-title">Di GitHub</h2>
-        <p class="sec-note">Repositori yang terakhir diperbarui, diambil langsung dari GitHub.</p>
+        <h2 class="sec-title" data-i18n="gh.title">Di GitHub</h2>
+        <p class="sec-note" data-i18n="gh.note">Repositori yang terakhir diperbarui, diambil langsung dari GitHub.</p>
         <ul class="repos" id="repos">
-          <li class="repo-empty">Memuat repositori…</li>
+          <li class="repo-empty" data-i18n="gh.loading">Memuat repositori…</li>
         </ul>
-        <a class="text-link" href="https://github.com/perdiruhiyat" target="_blank" rel="noopener">Semua repositori di github.com/perdiruhiyat</a>
+        <a class="text-link" href="https://github.com/perdiruhiyat" target="_blank" rel="noopener" data-i18n="gh.all">Semua repositori di github.com/perdiruhiyat</a>
       </div>
     </section>
 
     <!-- KONTAK -->
     <section class="contact" id="kontak" data-section>
       <div class="wrap">
-        <h2 class="contact-title">Ada jaringan yang perlu dirapikan?</h2>
+        <h2 class="contact-title" data-i18n="contact.title">Ada jaringan yang perlu dirapikan?</h2>
         <a class="contact-mail" href="mailto:perdiruhiyat@gmail.com">perdiruhiyat@gmail.com</a>
         <ul class="contact-list">
           <li><span>WhatsApp</span><a href="https://wa.me/6289656991787" target="_blank" rel="noopener">+62 896-5699-1787</a></li>
           <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/perdiruhiyat" target="_blank" rel="noopener">linkedin.com/in/perdiruhiyat</a></li>
           <li><span>GitHub</span><a href="https://github.com/perdiruhiyat" target="_blank" rel="noopener">github.com/perdiruhiyat</a></li>
-          <li><span>CV</span><a href="assets/documents/Perdi_Ruhiyat_CV_ID.pdf" target="_blank" rel="noopener">Unduh CV (PDF)</a></li>
+          <li><span>CV</span><a href="assets/documents/Perdi_Ruhiyat_CV_ID.pdf" data-cv target="_blank" rel="noopener" data-i18n="cv.long">Unduh CV (PDF, Bahasa Indonesia)</a></li>
         </ul>
       </div>
       <footer class="foot">
         <span>© <span id="year">2026</span> Perdi Ruhiyat</span>
-        <a href="#top">Kembali ke atas</a>
+        <a href="#top" data-i18n="foot.top">Kembali ke atas</a>
       </footer>
     </section>
   </main>
 
+  <script src="assets/js/i18n.js" defer></script>
   <script src="assets/js/main.js" defer></script>
 </body>
 </html>
