@@ -47,7 +47,8 @@ window.I18N = {
     "exp.j2.d4": "Maintained IT asset documentation and supported inventory management.",
 
     "topo.title": "Infrastructure map",
-    "topo.note": "Pick a device to see what I do with it. This is a simplified picture, not the company's actual network map.",
+    "topo.note": "The head office connects to three branch offices. Pick a device to see what I do with it. This is a simplified picture, not the company's actual network map.",
+    "topo.blan": "Branch network",
     "topo.hq": "Head office",
     "topo.br": "Branch office",
     "topo.swipe": "Swipe sideways to see the whole map.",
@@ -67,12 +68,14 @@ window.I18N = {
     "p2.l1": "Took part in establishing the IT infrastructure from the ground up for a new branch office.",
     "p2.l2": "Built and maintained the LAN infrastructure and internet connectivity for daily operations.",
     "p3.title": "Site-to-site VPN migration",
-    "p3.kind": "L2TP to WireGuard, MikroTik RouterOS",
-    "p3.l1": "Migrated the site-to-site VPN between the head office and branch offices from L2TP to WireGuard on MikroTik RouterOS.",
-    "p3.l2": "Configured tunnels, peers, and routing for secure, stable, high-performance inter-office communication.",
-    "p3.l3": "Ran end-to-end connectivity tests and validated the configuration so the migration did not disrupt operations.",
+    "p3.kind": "2022, L2TP to WireGuard, MikroTik RouterOS",
+    "p3.l1": "Designed and tested the configuration myself in a simulated environment before rolling it out to production.",
+    "p3.l2": "Migrated the site-to-site VPN from L2TP to WireGuard on MikroTik RouterOS for every branch office: Surabaya, Bandung, and Semarang.",
+    "p3.l3": "Configured tunnels, peers, and routing for secure, stable, high-performance inter-office communication.",
+    "p3.l4": "Ran end-to-end connectivity tests and validated the configuration so the migration did not disrupt operations.",
     "p4.title": "MikroTik routing infrastructure migration",
     "p4.kind": "RouterOS 6 to 7, static to OSPF",
+    "p4.l0": "Tested the whole migration myself in a simulated environment, then rolled it out to the head office and every branch office.",
     "p4.l1": "Upgraded MikroTik RouterOS from version 6 to version 7 as part of the company's network modernization.",
     "p4.l2": "Migrated from static routing to dynamic routing (OSPF) for better scalability, route management, and reliability.",
     "p4.l3": "Configured OSPF parameters and validated connectivity across all sites after the migration.",
@@ -119,6 +122,7 @@ window.I18N = {
     "gh.all": "All repositories at github.com/perdiruhiyat",
 
     "contact.title": "Got a network that needs sorting out?",
+    "contact.wa": "Send a message on WhatsApp",
     "foot.top": "Back to top"
   },
 
@@ -157,9 +161,9 @@ window.I18N = {
   /* Isi panel peta infrastruktur */
   topo: {
     rtr:  { code: "RTR", title: { id: "MikroTik RouterOS, kantor pusat", en: "MikroTik RouterOS, head office" },
-            desc: { id: "Router utama. Saya meng-upgrade RouterOS dari versi 6 ke 7 dan memindahkan routing dari static ke OSPF.", en: "The main router. I upgraded RouterOS from version 6 to 7 and moved routing from static routes to OSPF." } },
-    wg:   { code: "VPN", title: { id: "Tunnel WireGuard", en: "WireGuard tunnel" },
-            desc: { id: "Koneksi site-to-site antara kantor pusat dan cabang. Saya memigrasikannya dari L2TP ke WireGuard, lalu menguji konektivitas end-to-end.", en: "The site-to-site link between head office and branch. I migrated it from L2TP to WireGuard and ran end-to-end connectivity tests." } },
+            desc: { id: "Router utama. Saya meng-upgrade RouterOS dari versi 6 ke 7 dan memindahkan routing dari static ke OSPF, setelah mengujinya sendiri di simulasi.", en: "The main router. I upgraded RouterOS from version 6 to 7 and moved routing from static routes to OSPF, after testing it myself in a simulation." } },
+    wg:   { code: "VPN", title: { id: "Tunnel WireGuard ke tiga cabang", en: "WireGuard tunnels to three branches" },
+            desc: { id: "Tahun 2022 saya memigrasikan VPN site-to-site dari L2TP ke WireGuard untuk Surabaya, Bandung, dan Semarang. Konfigurasinya saya uji dulu di simulasi, baru diterapkan.", en: "In 2022 I migrated the site-to-site VPN from L2TP to WireGuard for Surabaya, Bandung, and Semarang. I tested the configuration in a simulation first, then rolled it out." } },
     sw:   { code: "SW", title: { id: "Switch dan jaringan LAN", en: "Switching and LAN" },
             desc: { id: "Instalasi, konfigurasi, dan pemeliharaan router, switch, access point, serta pengkabelan jaringan.", en: "Installing, configuring, and maintaining routers, switches, access points, and network cabling." } },
     srv:  { code: "SRV", title: { id: "Windows Server", en: "Windows Server" },
@@ -176,15 +180,13 @@ window.I18N = {
             desc: { id: "Komputer, laptop, printer, dan jaringan nirkabel: instalasi, troubleshooting, dan helpdesk onsite maupun remote.", en: "Computers, laptops, printers, and wireless: installation, troubleshooting, and on-site and remote help desk." } },
     rmm:  { code: "RMM", title: { id: "Tactical RMM", en: "Tactical RMM" },
             desc: { id: "Monitoring dan pengelolaan perangkat secara terpusat untuk remote troubleshooting, pembaruan, dan pemeliharaan.", en: "Centralized endpoint monitoring and management for remote troubleshooting, updates, and maintenance." } },
-    brtr: { code: "RTR", title: { id: "MikroTik RouterOS, kantor cabang", en: "MikroTik RouterOS, branch office" },
-            desc: { id: "Router cabang yang terhubung ke pusat lewat WireGuard, dengan rute yang dibagikan lewat OSPF.", en: "The branch router, connected to head office over WireGuard, with routes shared through OSPF." } },
-    bsw:  { code: "SW", title: { id: "LAN kantor cabang", en: "Branch office LAN" },
-            desc: { id: "Jaringan LAN dan koneksi internet cabang, dibangun dari nol.", en: "The branch LAN and internet connectivity, built from the ground up." } },
-    bcam: { code: "CAM", title: { id: "CCTV cabang", en: "Branch CCTV" },
-            desc: { id: "12 kamera CCTV IP dipasang dan dikonfigurasi di kantor cabang.", en: "12 IP CCTV cameras installed and configured at the branch office." } },
-    bpc:  { code: "PC", title: { id: "Komputer cabang", en: "Branch computers" },
-            desc: { id: "3 unit komputer disiapkan untuk operasional cabang.", en: "3 desktop computers set up for branch operations." } },
-    btel: { code: "TEL", title: { id: "IP Phone cabang", en: "Branch IP phones" },
-            desc: { id: "5 unit IP Phone untuk komunikasi internal.", en: "5 IP phones for internal communication." } }
+    sby:  { code: "RTR", title: { id: "Kantor cabang Surabaya", en: "Surabaya branch office" },
+            desc: { id: "Router MikroTik cabang Surabaya. Terhubung ke pusat lewat WireGuard sejak 2022, dengan rute yang dibagikan lewat OSPF.", en: "The Surabaya branch's MikroTik router. Connected to head office over WireGuard since 2022, with routes shared through OSPF." } },
+    bdg:  { code: "RTR", title: { id: "Kantor cabang Bandung", en: "Bandung branch office" },
+            desc: { id: "Router MikroTik cabang Bandung. Terhubung ke pusat lewat WireGuard sejak 2022, dengan rute yang dibagikan lewat OSPF.", en: "The Bandung branch's MikroTik router. Connected to head office over WireGuard since 2022, with routes shared through OSPF." } },
+    smg:  { code: "RTR", title: { id: "Kantor cabang Semarang", en: "Semarang branch office" },
+            desc: { id: "Router MikroTik cabang Semarang. Terhubung ke pusat lewat WireGuard sejak 2022, dengan rute yang dibagikan lewat OSPF.", en: "The Semarang branch's MikroTik router. Connected to head office over WireGuard since 2022, with routes shared through OSPF." } },
+    blan: { code: "LAN", title: { id: "Jaringan kantor cabang", en: "Branch office networks" },
+            desc: { id: "LAN dan koneksi internet di tiap cabang. Lewat tunnel, layanan di kantor pusat bisa dijangkau dari cabang.", en: "The LAN and internet connection at each branch. Through the tunnels, head-office services are reachable from every branch." } }
   }
 };

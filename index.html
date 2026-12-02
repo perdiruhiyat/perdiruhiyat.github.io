@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=4">
+  <link rel="stylesheet" href="assets/css/style.css?v=5">
   <script>
     /* Pilih bahasa sebelum halaman tampil, supaya tidak berkedip */
     (function () {
@@ -173,70 +173,77 @@
     <section class="sec sec-topo" id="topologi" data-section>
       <div class="wrap wrap-wide">
         <h2 class="sec-title" data-i18n="topo.title">Peta infrastruktur</h2>
-        <p class="sec-note" data-i18n="topo.note">Pilih perangkat untuk melihat apa yang saya kerjakan di sana. Ini gambaran sederhana, bukan peta jaringan perusahaan yang sebenarnya.</p>
+        <p class="sec-note" data-i18n="topo.note">Kantor pusat terhubung ke tiga kantor cabang. Pilih perangkat untuk melihat apa yang saya kerjakan di sana. Ini gambaran sederhana, bukan peta jaringan perusahaan yang sebenarnya.</p>
 
         <div class="topo">
           <div class="topo-scroll">
-            <svg class="topo-svg" viewBox="0 0 1000 520" role="group" aria-label="Network topology">
+            <svg class="topo-svg" viewBox="0 0 1000 560" role="group" aria-label="Network topology">
               <!-- Area situs -->
-              <rect class="zone" x="20" y="40" width="470" height="450" rx="10"/>
-              <rect class="zone" x="640" y="110" width="340" height="310" rx="10"/>
-              <text class="zone-label" x="40" y="72" data-i18n="topo.hq">Kantor pusat</text>
-              <text class="zone-label" x="660" y="142" data-i18n="topo.br">Kantor cabang</text>
+              <rect class="zone" x="20" y="50" width="470" height="470" rx="10"/>
+              <rect class="zone" x="640" y="50" width="340" height="140" rx="10"/>
+              <rect class="zone" x="640" y="210" width="340" height="140" rx="10"/>
+              <rect class="zone" x="640" y="370" width="340" height="140" rx="10"/>
+              <text class="zone-label" x="40" y="82" data-i18n="topo.hq">Kantor pusat</text>
+              <text class="zone-label" x="660" y="80">Surabaya</text>
+              <text class="zone-label" x="660" y="240">Bandung</text>
+              <text class="zone-label" x="660" y="400">Semarang</text>
 
-              <!-- Tautan (path id dipakai animasi paket) -->
+              <!-- Tautan -->
               <g class="links">
-                <path id="l-sw-srv" data-a="sw" data-b="srv" d="M250 270 L110 150"/>
-                <path id="l-sw-vm" data-a="sw" data-b="vm" d="M250 270 L250 130"/>
-                <path id="l-sw-nas" data-a="sw" data-b="nas" d="M250 270 L110 270"/>
-                <path id="l-sw-nvr" data-a="sw" data-b="nvr" d="M250 270 L110 390"/>
-                <path id="l-sw-pbx" data-a="sw" data-b="pbx" d="M250 270 L250 420"/>
-                <path id="l-sw-ap" data-a="sw" data-b="ap" d="M250 270 L390 420"/>
-                <path id="l-sw-rmm" data-a="sw" data-b="rmm" d="M250 270 L390 130"/>
-                <path id="l-sw-rtr" data-a="sw" data-b="rtr" d="M250 270 L420 270"/>
-                <path id="l-brtr-bsw" data-a="brtr" data-b="bsw" d="M700 270 L800 270"/>
-                <path id="l-bsw-bcam" data-a="bsw" data-b="bcam" d="M800 270 L920 180"/>
-                <path id="l-bsw-bpc" data-a="bsw" data-b="bpc" d="M800 270 L920 270"/>
-                <path id="l-bsw-btel" data-a="bsw" data-b="btel" d="M800 270 L920 360"/>
+                <path data-a="sw" data-b="srv" d="M250 285 L110 165"/>
+                <path data-a="sw" data-b="vm" d="M250 285 L250 145"/>
+                <path data-a="sw" data-b="nas" d="M250 285 L110 285"/>
+                <path data-a="sw" data-b="nvr" d="M250 285 L110 405"/>
+                <path data-a="sw" data-b="pbx" d="M250 285 L250 435"/>
+                <path data-a="sw" data-b="ap" d="M250 285 L390 435"/>
+                <path data-a="sw" data-b="rmm" d="M250 285 L390 145"/>
+                <path data-a="sw" data-b="rtr" d="M250 285 L420 285"/>
+                <path data-a="sby" data-b="blan" d="M710 130 L880 130"/>
+                <path data-a="bdg" data-b="blan" d="M710 290 L880 290"/>
+                <path data-a="smg" data-b="blan" d="M710 450 L880 450"/>
               </g>
 
-              <!-- Tunnel WireGuard -->
+              <!-- Tunnel WireGuard ke tiga cabang -->
               <g class="tunnel-link" data-node="wg" tabindex="0" role="button" aria-label="WireGuard">
-                <path id="l-wg" d="M420 270 C 520 270, 600 270, 700 270"/>
-                <path class="tunnel-outer" d="M420 262 C 520 262, 600 262, 700 262 M420 278 C 520 278, 600 278, 700 278"/>
-                <rect class="tunnel-hit" x="440" y="248" width="240" height="44" fill="transparent"/>
-                <text class="tunnel-text" x="560" y="246" text-anchor="middle">WireGuard + OSPF</text>
+                <path id="wg-sby" class="wg-path" d="M458 285 C 560 285, 570 130, 672 130"/>
+                <path id="wg-bdg" class="wg-path" d="M458 285 C 560 285, 570 290, 672 290"/>
+                <path id="wg-smg" class="wg-path" d="M458 285 C 560 285, 570 450, 672 450"/>
+                <path class="tunnel-hit" d="M458 285 C 560 285, 570 130, 672 130 M458 285 L672 290 M458 285 C 560 285, 570 450, 672 450"/>
+                <text class="tunnel-text" x="592" y="314" text-anchor="middle">WireGuard + OSPF</text>
               </g>
 
               <!-- Paket bergerak -->
               <g class="packets" aria-hidden="true">
-                <circle r="4" class="pk pk-led"><animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#l-wg"/></animateMotion></circle>
-                <circle r="4" class="pk pk-led"><animateMotion dur="2.4s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#l-wg"/></animateMotion></circle>
-                <circle r="3" class="pk"><animateMotion dur="1.8s" repeatCount="indefinite"><mpath href="#l-sw-srv"/></animateMotion></circle>
-                <circle r="3" class="pk"><animateMotion dur="2.2s" repeatCount="indefinite"><mpath href="#l-sw-nvr"/></animateMotion></circle>
-                <circle r="3" class="pk"><animateMotion dur="2s" repeatCount="indefinite"><mpath href="#l-sw-nas"/></animateMotion></circle>
-                <circle r="3" class="pk"><animateMotion dur="1.6s" repeatCount="indefinite"><mpath href="#l-sw-rtr"/></animateMotion></circle>
-                <circle r="3" class="pk"><animateMotion dur="2.6s" repeatCount="indefinite"><mpath href="#l-sw-rmm"/></animateMotion></circle>
-                <circle r="3" class="pk"><animateMotion dur="1.4s" repeatCount="indefinite"><mpath href="#l-brtr-bsw"/></animateMotion></circle>
-                <circle r="3" class="pk"><animateMotion dur="2s" repeatCount="indefinite"><mpath href="#l-bsw-bcam"/></animateMotion></circle>
+                <circle r="4" class="pk pk-led"><animateMotion dur="2.6s" repeatCount="indefinite"><mpath href="#wg-sby"/></animateMotion></circle>
+                <circle r="4" class="pk pk-led"><animateMotion dur="2.2s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#wg-bdg"/></animateMotion></circle>
+                <circle r="4" class="pk pk-led"><animateMotion dur="3s" repeatCount="indefinite"><mpath href="#wg-smg"/></animateMotion></circle>
+                <circle r="3" class="pk"><animateMotion dur="1.8s" repeatCount="indefinite" path="M250 285 L110 165"/></circle>
+                <circle r="3" class="pk"><animateMotion dur="2.2s" repeatCount="indefinite" path="M250 285 L110 405"/></circle>
+                <circle r="3" class="pk"><animateMotion dur="2s" repeatCount="indefinite" path="M110 285 L250 285"/></circle>
+                <circle r="3" class="pk"><animateMotion dur="1.6s" repeatCount="indefinite" path="M250 285 L420 285"/></circle>
+                <circle r="3" class="pk"><animateMotion dur="2.6s" repeatCount="indefinite" path="M390 145 L250 285"/></circle>
+                <circle r="3" class="pk"><animateMotion dur="1.5s" repeatCount="indefinite" path="M710 130 L880 130"/></circle>
+                <circle r="3" class="pk"><animateMotion dur="1.9s" repeatCount="indefinite" path="M880 290 L710 290"/></circle>
+                <circle r="3" class="pk"><animateMotion dur="1.7s" repeatCount="indefinite" path="M710 450 L880 450"/></circle>
               </g>
 
               <!-- Node -->
               <g class="nodes">
-                <g class="node node-core" data-node="sw" transform="translate(250 270)"><rect x="-38" y="-24" width="76" height="48" rx="4"/><text class="n-code" y="5">SW</text><text class="n-name" y="44">Core switch</text></g>
-                <g class="node" data-node="srv" transform="translate(110 150)"><rect x="-34" y="-22" width="68" height="44" rx="4"/><text class="n-code" y="5">SRV</text><text class="n-name" y="40">Windows Server</text></g>
-                <g class="node" data-node="vm" transform="translate(250 130)"><rect x="-34" y="-22" width="68" height="44" rx="4"/><text class="n-code" y="5">VM</text><text class="n-name" y="40">Virtualization</text></g>
-                <g class="node" data-node="nas" transform="translate(110 270)"><rect x="-34" y="-22" width="68" height="44" rx="4"/><text class="n-code" y="5">NAS</text><text class="n-name" y="40">Backup</text></g>
-                <g class="node" data-node="nvr" transform="translate(110 390)"><rect x="-34" y="-22" width="68" height="44" rx="4"/><text class="n-code" y="5">CAM</text><text class="n-name" y="40">IP CCTV</text></g>
-                <g class="node" data-node="pbx" transform="translate(250 420)"><rect x="-34" y="-22" width="68" height="44" rx="4"/><text class="n-code" y="5">PBX</text><text class="n-name" y="40">VoIP/PABX</text></g>
-                <g class="node" data-node="ap" transform="translate(390 420)"><rect x="-34" y="-22" width="68" height="44" rx="4"/><text class="n-code" y="5">AP</text><text class="n-name" y="40">Wi-Fi &amp; PC</text></g>
-                <g class="node" data-node="rmm" transform="translate(390 130)"><rect x="-34" y="-22" width="68" height="44" rx="4"/><text class="n-code" y="5">RMM</text><text class="n-name" y="40">Tactical RMM</text></g>
-                <g class="node node-core" data-node="rtr" transform="translate(420 270)"><rect x="-38" y="-24" width="76" height="48" rx="4"/><text class="n-code" y="5">RTR</text><text class="n-name" y="44">MikroTik</text></g>
-                <g class="node node-core" data-node="brtr" transform="translate(700 270)"><rect x="-38" y="-24" width="76" height="48" rx="4"/><text class="n-code" y="5">RTR</text><text class="n-name" y="44">MikroTik</text></g>
-                <g class="node" data-node="bsw" transform="translate(800 270)"><rect x="-34" y="-22" width="68" height="44" rx="4"/><text class="n-code" y="5">SW</text><text class="n-name" y="40">Switch</text></g>
-                <g class="node" data-node="bcam" transform="translate(920 180)"><rect x="-34" y="-22" width="68" height="44" rx="4"/><text class="n-code" y="5">CAM ×12</text><text class="n-name" y="40">IP CCTV</text></g>
-                <g class="node" data-node="bpc" transform="translate(920 270)"><rect x="-34" y="-22" width="68" height="44" rx="4"/><text class="n-code" y="5">PC ×3</text><text class="n-name" y="40">Desktop</text></g>
-                <g class="node" data-node="btel" transform="translate(920 360)"><rect x="-34" y="-22" width="68" height="44" rx="4"/><text class="n-code" y="5">TEL ×5</text><text class="n-name" y="40">IP Phone</text></g>
+                <g class="node node-core" data-node="sw" transform="translate(250 285)"><rect x="-38" y="-24" width="76" height="48" rx="4"/><text class="n-code" y="5">SW</text><text class="n-name" y="44">Core switch</text></g>
+                <g class="node" data-node="srv" transform="translate(110 165)"><rect x="-34" y="-22" width="68" height="44" rx="4"/><text class="n-code" y="5">SRV</text><text class="n-name" y="40">Windows Server</text></g>
+                <g class="node" data-node="vm" transform="translate(250 145)"><rect x="-34" y="-22" width="68" height="44" rx="4"/><text class="n-code" y="5">VM</text><text class="n-name" y="40">Virtualization</text></g>
+                <g class="node" data-node="nas" transform="translate(110 285)"><rect x="-34" y="-22" width="68" height="44" rx="4"/><text class="n-code" y="5">NAS</text><text class="n-name" y="40">Backup</text></g>
+                <g class="node" data-node="nvr" transform="translate(110 405)"><rect x="-34" y="-22" width="68" height="44" rx="4"/><text class="n-code" y="5">CAM</text><text class="n-name" y="40">IP CCTV</text></g>
+                <g class="node" data-node="pbx" transform="translate(250 435)"><rect x="-34" y="-22" width="68" height="44" rx="4"/><text class="n-code" y="5">PBX</text><text class="n-name" y="40">VoIP/PABX</text></g>
+                <g class="node" data-node="ap" transform="translate(390 435)"><rect x="-34" y="-22" width="68" height="44" rx="4"/><text class="n-code" y="5">AP</text><text class="n-name" y="40">Wi-Fi &amp; PC</text></g>
+                <g class="node" data-node="rmm" transform="translate(390 145)"><rect x="-34" y="-22" width="68" height="44" rx="4"/><text class="n-code" y="5">RMM</text><text class="n-name" y="40">Tactical RMM</text></g>
+                <g class="node node-core" data-node="rtr" transform="translate(420 285)"><rect x="-38" y="-24" width="76" height="48" rx="4"/><text class="n-code" y="5">RTR</text><text class="n-name" y="44">MikroTik</text></g>
+                <g class="node node-core" data-node="sby" transform="translate(710 130)"><rect x="-38" y="-24" width="76" height="48" rx="4"/><text class="n-code" y="5">RTR</text><text class="n-name" y="44">MikroTik</text></g>
+                <g class="node node-core" data-node="bdg" transform="translate(710 290)"><rect x="-38" y="-24" width="76" height="48" rx="4"/><text class="n-code" y="5">RTR</text><text class="n-name" y="44">MikroTik</text></g>
+                <g class="node node-core" data-node="smg" transform="translate(710 450)"><rect x="-38" y="-24" width="76" height="48" rx="4"/><text class="n-code" y="5">RTR</text><text class="n-name" y="44">MikroTik</text></g>
+                <g class="node" data-node="blan" transform="translate(880 130)"><rect x="-34" y="-22" width="68" height="44" rx="4"/><text class="n-code" y="5">LAN</text><text class="n-name" y="40" data-i18n="topo.blan">Jaringan cabang</text></g>
+                <g class="node" data-node="blan" transform="translate(880 290)"><rect x="-34" y="-22" width="68" height="44" rx="4"/><text class="n-code" y="5">LAN</text><text class="n-name" y="40" data-i18n="topo.blan">Jaringan cabang</text></g>
+                <g class="node" data-node="blan" transform="translate(880 450)"><rect x="-34" y="-22" width="68" height="44" rx="4"/><text class="n-code" y="5">LAN</text><text class="n-name" y="40" data-i18n="topo.blan">Jaringan cabang</text></g>
               </g>
             </svg>
           </div>
@@ -305,24 +312,25 @@
           <article class="proj">
             <button class="proj-head" type="button" aria-expanded="false">
               <span class="proj-title" data-i18n="p3.title">Migrasi VPN site-to-site</span>
-              <span class="proj-kind" data-i18n="p3.kind">L2TP ke WireGuard, MikroTik RouterOS</span>
+              <span class="proj-kind" data-i18n="p3.kind">2022, L2TP ke WireGuard, MikroTik RouterOS</span>
               <span class="proj-icon" aria-hidden="true"></span>
             </button>
             <div class="proj-panel" hidden>
               <div class="proj-inner">
-                <div class="tunnel">
-                  <div class="site"><span class="site-box"></span><span data-i18n="topo.hq">Kantor pusat</span></div>
-                  <div class="tunnel-pipe">
-                    <span class="tunnel-old">L2TP</span>
-                    <span class="tunnel-new">WireGuard</span>
-                    <i class="pkt"></i><i class="pkt"></i><i class="pkt"></i>
+                <div class="tunnel-multi">
+                  <div class="site site-hq"><span class="site-box"></span><span data-i18n="topo.hq">Kantor pusat</span></div>
+                  <div class="trows">
+                    <div class="trow"><div class="tunnel-pipe"><i class="pkt"></i><i class="pkt"></i></div><div class="site"><span class="site-box"></span><span>Surabaya</span></div></div>
+                    <div class="trow"><div class="tunnel-pipe"><i class="pkt"></i><i class="pkt"></i></div><div class="site"><span class="site-box"></span><span>Bandung</span></div></div>
+                    <div class="trow"><div class="tunnel-pipe"><i class="pkt"></i><i class="pkt"></i></div><div class="site"><span class="site-box"></span><span>Semarang</span></div></div>
                   </div>
-                  <div class="site"><span class="site-box"></span><span data-i18n="topo.br">Kantor cabang</span></div>
+                  <p class="tunnel-legend"><s>L2TP</s> <span class="arrow arrow-sm" aria-hidden="true"></span> WireGuard</p>
                 </div>
                 <ul class="proj-list">
-                  <li data-i18n="p3.l1">Migrasi koneksi VPN antara kantor pusat dan cabang dari L2TP ke WireGuard di MikroTik RouterOS.</li>
-                  <li data-i18n="p3.l2">Konfigurasi tunnel, peer, dan routing agar komunikasi antarlokasi aman dan stabil.</li>
-                  <li data-i18n="p3.l3">Uji konektivitas end-to-end dan validasi konfigurasi supaya migrasi tidak mengganggu operasional.</li>
+                  <li data-i18n="p3.l1">Merancang dan menguji sendiri konfigurasinya di lingkungan simulasi sebelum diterapkan ke jaringan produksi.</li>
+                  <li data-i18n="p3.l2">Memigrasikan VPN site-to-site dari L2TP ke WireGuard di MikroTik RouterOS untuk semua kantor cabang: Surabaya, Bandung, dan Semarang.</li>
+                  <li data-i18n="p3.l3">Konfigurasi tunnel, peer, dan routing agar komunikasi antarlokasi aman dan stabil.</li>
+                  <li data-i18n="p3.l4">Uji konektivitas end-to-end dan validasi konfigurasi supaya migrasi tidak mengganggu operasional.</li>
                 </ul>
               </div>
             </div>
@@ -341,6 +349,7 @@
                   <div class="shift-row"><span class="from">Static routing</span><span class="arrow" aria-hidden="true"></span><span class="to">Dynamic routing (OSPF)</span></div>
                 </div>
                 <ul class="proj-list">
+                  <li data-i18n="p4.l0">Menguji sendiri seluruh proses migrasi di lingkungan simulasi, lalu menerapkannya di kantor pusat dan semua kantor cabang.</li>
                   <li data-i18n="p4.l1">Upgrade MikroTik RouterOS dari versi 6 ke versi 7 sebagai bagian dari peningkatan jaringan perusahaan.</li>
                   <li data-i18n="p4.l2">Migrasi routing dari static ke OSPF untuk pengelolaan rute yang lebih efisien, skalabel, dan andal.</li>
                   <li data-i18n="p4.l3">Konfigurasi parameter OSPF dan validasi konektivitas antarlokasi setelah migrasi.</li>
@@ -465,7 +474,7 @@
         <h2 class="contact-title" data-i18n="contact.title">Ada jaringan yang perlu dirapikan?</h2>
         <a class="contact-mail" href="mailto:perdiruhiyat@gmail.com">perdiruhiyat@gmail.com</a>
         <ul class="contact-list">
-          <li><span>WhatsApp</span><a href="https://wa.me/6289656991787" target="_blank" rel="noopener">+62 896-5699-1787</a></li>
+          <li><span>WhatsApp</span><a href="https://wa.me/6289656991787" target="_blank" rel="noopener" data-i18n="contact.wa">Kirim pesan lewat WhatsApp</a></li>
           <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/perdiruhiyat" target="_blank" rel="noopener">linkedin.com/in/perdiruhiyat</a></li>
           <li><span>GitHub</span><a href="https://github.com/perdiruhiyat" target="_blank" rel="noopener">github.com/perdiruhiyat</a></li>
           <li><span>CV</span><a href="assets/documents/Perdi_Ruhiyat_CV_ID.pdf" data-cv target="_blank" rel="noopener" data-i18n="cv.long">Unduh CV (PDF, Bahasa Indonesia)</a></li>
@@ -478,7 +487,7 @@
     </section>
   </main>
 
-  <script src="assets/js/i18n.js?v=4" defer></script>
-  <script src="assets/js/main.js?v=4" defer></script>
+  <script src="assets/js/i18n.js?v=5" defer></script>
+  <script src="assets/js/main.js?v=5" defer></script>
 </body>
 </html>

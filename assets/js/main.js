@@ -300,7 +300,8 @@
     let active = "rtr";
 
     const linked = {
-      rtr: ["sw", "wg"], wg: ["rtr", "brtr"], brtr: ["bsw", "wg"],
+      rtr: ["sw", "wg"], wg: ["rtr", "sby", "bdg", "smg"],
+      sby: ["wg"], bdg: ["wg"], smg: ["wg"],
     };
     links.forEach(l => {
       const a = l.dataset.a, b = l.dataset.b;
