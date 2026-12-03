@@ -648,6 +648,28 @@
     .catch(() => { ghFailed = true; renderOthers(); });
   onLang(() => { renderFeatured(); renderOthers(); });
 
+  /* =========================================================
+     Penghitung pengunjung (GoatCounter)
+     Tampil hanya jika "Allow adding visitor counts" aktif di GoatCounter.
+     ========================================================= */
+  const visits = $("#visits");
+  if (visits) {
+    const showVisits = () => {
+      fetch("https://perdiruhiyat.goatcounter.com/counter/TOTAL.json")
+        .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(d => {
+          const n = Number(String(d.count).replace(/[^0-9]/g, ""));
+          if (!n) return;
+          $("#visits-n").textContent = new Intl.NumberFormat(ui().locale).format(n);
+          visits.hidden = false;
+          visits._n = n;
+        })
+        .catch(() => {});
+    };
+    showVisits();
+    onLang(() => { if (visits._n) $("#visits-n").textContent = new Intl.NumberFormat(ui().locale).format(visits._n); });
+  }
+
   /* Tahun */
   const year = $("#year");
   if (year) year.textContent = new Date().getFullYear();

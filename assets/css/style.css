@@ -453,6 +453,12 @@ html[data-lang="en"] .lang-knob { transform: translateX(100%); }
 .pkt:nth-of-type(3) { animation-delay: 1.6s; animation-direction: reverse; background: var(--ink); box-shadow: none; }
 @keyframes pkt { from { left: 0; } to { left: calc(100% - 10px); } }
 
+/* Ringkasan proyek tanpa angka */
+.proj-facts { display: grid; gap: 14px; margin: 0; }
+.proj-facts div { border-left: 2px solid var(--ink); padding-left: 14px; }
+.proj-facts dt { font-size: 14px; color: #666; }
+.proj-facts dd { margin: 2px 0 0; font-weight: 700; font-size: 19px; font-variation-settings: "wdth" 110; line-height: 1.25; }
+
 /* Tunnel ke banyak cabang */
 .tunnel-multi { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 0 14px; }
 .tunnel-multi .site-hq { grid-row: 1; }
@@ -839,6 +845,8 @@ html[data-lang="en"] .lang-knob { transform: translateX(100%); }
   color: var(--steel); font-size: 14px;
 }
 .foot a { text-decoration: none; }
+.visits { display: inline-flex; align-items: center; gap: 8px; font-variant-numeric: tabular-nums; }
+.visits-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--led); box-shadow: 0 0 8px var(--led-glow); animation: rec 2.4s infinite; }
 .foot a:hover { color: var(--white); }
 
 /* ---------- Responsif ---------- */
