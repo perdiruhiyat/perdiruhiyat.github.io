@@ -130,11 +130,10 @@
   }
 
   /* Foto: ketuk untuk ganti di layar sentuh */
-  const photo = $(".hero-photo");
-  if (photo) {
+  $$(".hero-photo").forEach(photo => {
     photo.addEventListener("click", () => photo.classList.toggle("is-real"));
     photo.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); photo.classList.toggle("is-real"); } });
-  }
+  });
 
   /* =========================================================
      Uptime karier (sejak 1 Sep 2021, WIB)
