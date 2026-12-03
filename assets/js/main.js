@@ -410,56 +410,209 @@
   }
 
   /* =========================================================
-     Repositori GitHub
+     Proyek kode (GitHub)
      ========================================================= */
+  const GH_USER = "perdiruhiyat";
+  const PROJECTS = window.PROJECTS || [];
+  const featWrap = $("#feat");
   const repoList = $("#repos");
-  if (repoList) {
-    let repos = null;
-    let failed = false;
+  const pick = v => (v && typeof v === "object" && !Array.isArray(v)) ? (v[lang] ?? v.id) : v;
+  const el = (tag, cls, text) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  };
+  let ghRepos = null;   // data dari API
+  let ghFailed = false;
+  let activeFilter = "all";
+
+  // Video: putar otomatis saat terlihat, jeda saat keluar layar
+  const videoIO = "IntersectionObserver" in window ? new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      const v = e.target;
+      if (reduceMotion || v.dataset.userPaused === "1") return;
+      if (e.isIntersecting) { v.play().catch(() => {}); } else { v.pause(); }
+    });
+  }, { threshold: 0.45 }) : null;
+
+  const renderFeatured = () => {
+    if (!featWrap) return;
+    if (videoIO) videoIO.disconnect();
+    featWrap.innerHTML = "";
+    const df = new Intl.DateTimeFormat(ui().locale, { month: "short", year: "numeric" });
+    PROJECTS.forEach((p, i) => {
+      const art = el("article", "fp");
+      art.dataset.cat = p.cat;
+      if (activeFilter !== "all" && p.cat !== activeFilter) art.hidden = true;
+
+      /* Media */
+      const media = el("div", "fp-media");
+      const barEl = el("div", "fp-bar");
+      barEl.append(el("span", "fp-dot"), el("span", "fp-path", `${GH_USER} / ${p.repo}`));
+      if (p.media.note) barEl.append(el("span", "fp-note", pick(p.media.note)));
+      const screen = el("div", "fp-screen");
+
+      if (p.media.type === "video") {
+        const v = document.createElement("video");
+        v.muted = true; v.loop = true; v.playsInline = true;
+        v.setAttribute("muted", ""); v.setAttribute("playsinline", "");
+        v.preload = "none";
+        v.poster = p.media.poster;
+        v.src = p.media.src;
+        v.setAttribute("aria-label", `${pick(p.name)}: ${pick(p.media.note) || "demo"}`);
+        if (reduceMotion) v.controls = true;
+        screen.append(v);
+        const ctrl = el("div", "fp-ctrl");
+        const playBtn = el("button", "fp-btn", reduceMotion ? ui().play : ui().pause);
+        playBtn.type = "button";
+        playBtn.addEventListener("click", () => {
+          if (v.paused) { v.dataset.userPaused = "0"; v.play().catch(() => {}); }
+          else { v.dataset.userPaused = "1"; v.pause(); }
+        });
+        v.addEventListener("play", () => { playBtn.textContent = ui().pause; });
+        v.addEventListener("pause", () => { playBtn.textContent = ui().play; });
+        const fullBtn = el("button", "fp-btn", ui().full);
+        fullBtn.type = "button";
+        fullBtn.addEventListener("click", () => {
+          const req = v.requestFullscreen || v.webkitRequestFullscreen || v.webkitEnterFullscreen;
+          if (req) { req.call(v); v.play().catch(() => {}); }
+        });
+        ctrl.append(playBtn, fullBtn);
+        screen.append(ctrl);
+        if (videoIO) videoIO.observe(v);
+      } else if (p.media.type === "image") {
+        const img = document.createElement("img");
+        img.src = p.media.src; img.alt = `${pick(p.name)}: ${pick(p.sub)}`;
+        img.loading = "lazy"; img.width = 1280; img.height = 800;
+        screen.append(img);
+      } else {
+        screen.classList.add("fp-code");
+        const pre = el("pre", "fp-tree");
+        pre.textContent = p.media.tree.join("\n");
+        screen.append(pre);
+      }
+      media.append(barEl, screen);
+
+      /* Teks */
+      const body = el("div", "fp-body");
+      body.append(el("p", "fp-cat", t(`gh.f.${p.cat}`).replace(/&amp;/g, "&")));
+      body.append(el("h3", "fp-title", pick(p.name)));
+      body.append(el("p", "fp-sub", pick(p.sub)));
+      body.append(el("p", "fp-desc", pick(p.desc)));
+
+      const meta = el("dl", "fp-meta");
+      const addMeta = (label, value) => {
+        if (!value) return;
+        const d = el("div");
+        d.append(el("dt", null, label), el("dd", null, value));
+        meta.append(d);
+      };
+      addMeta(ui().role, pick(p.role));
+      addMeta(ui().context, pick(p.context));
+      const live = ghRepos && ghRepos.find(r => r.name === p.repo);
+      if (live) addMeta(ui().updatedL, df.format(new Date(live.pushed_at)));
+      if (meta.children.length) body.append(meta);
+
+      const stack = el("ul", "fp-stack");
+      stack.setAttribute("aria-label", ui().stack);
+      p.stack.forEach(s => stack.append(el("li", null, s)));
+      body.append(stack);
+
+      const link = el("a", "fp-link", ui().code);
+      link.href = `https://github.com/${GH_USER}/${p.repo}`;
+      link.target = "_blank"; link.rel = "noopener";
+      body.append(link);
+
+      art.append(media, body);
+      featWrap.append(art);
+    });
+  };
+
+  // Filter kategori
+  $$(".gh-filter .chip").forEach(chip => {
+    chip.addEventListener("click", () => {
+      activeFilter = chip.dataset.filter;
+      $$(".gh-filter .chip").forEach(c => c.setAttribute("aria-pressed", String(c === chip)));
+      $$(".fp", featWrap).forEach(card => {
+        const show = activeFilter === "all" || card.dataset.cat === activeFilter;
+        if (show && card.hidden) {
+          card.hidden = false;
+          if (!reduceMotion) card.animate([{ opacity: 0, transform: "translateY(12px)" }, { opacity: 1, transform: "none" }], { duration: 420, easing: "cubic-bezier(.22,1,.36,1)" });
+        } else if (!show) {
+          card.hidden = true;
+        }
+      });
+    });
+  });
+
+  // Statistik dan bahasa
+  const renderStats = () => {
+    const box = $("#gh-stats");
+    if (!box || !ghRepos || !ghRepos.length) return;
+    const own = ghRepos.filter(r => !r.fork);
+    $("#gh-repos").textContent = own.length;
+    const first = own.reduce((m, r) => Math.min(m, Date.parse(r.created_at)), Infinity);
+    $("#gh-since").textContent = isFinite(first) ? new Date(first).getFullYear() : "—";
+
+    const counts = {};
+    own.forEach(r => { if (r.language) counts[r.language] = (counts[r.language] || 0) + 1; });
+    const langs = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+    const total = langs.reduce((n, [, c]) => n + c, 0);
+    const shades = ["#000000", "#3d3d3d", "#6b6b6b", "#959595", "#bdbdbd", "#dcdcdc"];
+    const bar = $("#lang-bar");
+    const legend = $("#lang-legend");
+    bar.innerHTML = ""; legend.innerHTML = "";
+    langs.slice(0, 6).forEach(([name, c], i) => {
+      const seg = el("span", "lang-seg");
+      seg.style.flexGrow = c;
+      seg.style.background = shades[i];
+      seg.title = `${name}: ${c}`;
+      bar.append(seg);
+      const li = el("li");
+      const sw = el("span", "lang-sw"); sw.style.background = shades[i];
+      li.append(sw, el("span", null, name), el("span", "lang-n", String(c)));
+      legend.append(li);
+    });
+    if (langs.length > 6) {
+      const rest = langs.slice(6).reduce((n, [, c]) => n + c, 0);
+      const seg = el("span", "lang-seg"); seg.style.flexGrow = rest; seg.style.background = "#ececec"; bar.append(seg);
+    }
+    box.hidden = !total;
+  };
+
+  // Repositori lainnya
+  const renderOthers = () => {
+    if (!repoList) return;
     const empty = msg => {
       repoList.innerHTML = "";
-      const li = document.createElement("li");
-      li.className = "repo-empty";
-      li.textContent = msg;
-      repoList.appendChild(li);
+      repoList.append(el("li", "repo-empty", msg));
     };
-    const render = () => {
-      if (failed) { empty(ui().repoFail); return; }
-      if (!repos) return;
-      if (!repos.length) { empty(ui().noRepos); return; }
-      const df = new Intl.DateTimeFormat(ui().locale, { day: "numeric", month: "short", year: "numeric" });
-      repoList.innerHTML = "";
-      repos.forEach(r => {
-        const li = document.createElement("li");
-        li.className = "repo";
-        const a = document.createElement("a");
-        a.href = r.html_url; a.target = "_blank"; a.rel = "noopener";
-        const name = document.createElement("span");
-        name.className = "repo-name";
-        name.textContent = r.name.replace(/[-_]+/g, " ");
-        const meta = document.createElement("span");
-        meta.className = "repo-meta";
-        meta.textContent = [r.language, `${ui().updated} ${df.format(new Date(r.pushed_at))}`].filter(Boolean).join(", ");
-        a.append(name, meta);
-        if (r.description) {
-          const desc = document.createElement("span");
-          desc.className = "repo-desc";
-          desc.textContent = r.description;
-          a.append(desc);
-        }
-        li.append(a);
-        repoList.append(li);
-      });
-    };
-    fetch("https://api.github.com/users/perdiruhiyat/repos?sort=pushed&per_page=20", { headers: { Accept: "application/vnd.github+json" } })
-      .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(data => {
-        repos = data.filter(r => !r.fork && r.name.toLowerCase() !== "perdiruhiyat.github.io").slice(0, 6);
-        render();
-      })
-      .catch(() => { failed = true; render(); });
-    onLang(render);
-  }
+    if (ghFailed) { empty(ui().repoFail); return; }
+    if (!ghRepos) return;
+    const featured = new Set(PROJECTS.map(p => p.repo.toLowerCase()));
+    const others = ghRepos.filter(r => !r.fork && !featured.has(r.name.toLowerCase()) && r.name.toLowerCase() !== `${GH_USER}.github.io`);
+    if (!others.length) { empty(ui().noRepos); return; }
+    const df = new Intl.DateTimeFormat(ui().locale, { day: "numeric", month: "short", year: "numeric" });
+    repoList.innerHTML = "";
+    others.forEach(r => {
+      const li = el("li", "repo");
+      const a = el("a");
+      a.href = r.html_url; a.target = "_blank"; a.rel = "noopener";
+      a.append(el("span", "repo-name", r.name.replace(/[-_]+/g, " ")));
+      a.append(el("span", "repo-meta", [r.language, `${ui().updated} ${df.format(new Date(r.pushed_at))}`].filter(Boolean).join(", ")));
+      if (r.description) a.append(el("span", "repo-desc", r.description));
+      li.append(a);
+      repoList.append(li);
+    });
+  };
+
+  renderFeatured();
+  fetch(`https://api.github.com/users/${GH_USER}/repos?sort=pushed&per_page=100`, { headers: { Accept: "application/vnd.github+json" } })
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(data => { ghRepos = data; renderStats(); renderOthers(); renderFeatured(); })
+    .catch(() => { ghFailed = true; renderOthers(); });
+  onLang(() => { renderFeatured(); renderOthers(); });
 
   /* Tahun */
   const year = $("#year");

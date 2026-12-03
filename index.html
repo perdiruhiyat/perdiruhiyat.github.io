@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=9">
+  <link rel="stylesheet" href="assets/css/style.css?v=11">
   <script>
     /* Pilih bahasa sebelum halaman tampil, supaya tidak berkedip */
     (function () {
@@ -45,6 +45,7 @@
     <a class="cable-node" href="#proyek" data-target="proyek"><span data-i18n="nav.proj">Proyek</span></a>
     <a class="cable-node" href="#kompetensi" data-target="kompetensi"><span data-i18n="nav.skills">Kompetensi</span></a>
     <a class="cable-node" href="#pendidikan" data-target="pendidikan"><span data-i18n="nav.edu">Pendidikan</span></a>
+    <a class="cable-node" href="#github" data-target="github"><span data-i18n="nav.code">Kode</span></a>
     <a class="cable-node" href="#kontak" data-target="kontak"><span data-i18n="nav.contact">Kontak</span></a>
   </nav>
 
@@ -62,6 +63,7 @@
       <a href="#pengalaman" data-i18n="nav.exp">Pengalaman</a>
       <a href="#proyek" data-i18n="nav.proj">Proyek</a>
       <a href="#kompetensi" data-i18n="nav.skills">Kompetensi</a>
+      <a href="#github" data-i18n="nav.code2">GitHub</a>
       <a href="#kontak" data-i18n="nav.contact">Kontak</a>
       <a class="bar-cv" href="assets/documents/Perdi_Ruhiyat_CV_ID.pdf" data-cv target="_blank" rel="noopener" data-i18n="cv.short">Unduh CV</a>
     </div>
@@ -457,11 +459,32 @@
       </div>
     </section>
 
-    <!-- GITHUB -->
-    <section class="sec sec-gh" id="github">
-      <div class="wrap">
-        <h2 class="sec-title" data-i18n="gh.title">Di GitHub</h2>
-        <p class="sec-note" data-i18n="gh.note">Repositori yang terakhir diperbarui, diambil langsung dari GitHub.</p>
+    <!-- GITHUB: isi proyek ada di assets/js/projects.js -->
+    <section class="sec sec-gh" id="github" data-section>
+      <div class="wrap wrap-wide">
+        <h2 class="sec-title" data-i18n="gh.title">Proyek kode</h2>
+        <p class="sec-note" data-i18n="gh.note">Proyek kuliah dan pribadi yang saya simpan di GitHub: aplikasi web, IoT, dan desktop.</p>
+
+        <div class="gh-stats" id="gh-stats" hidden>
+          <div class="gh-stat"><span class="gh-stat-n" id="gh-repos">—</span><span class="gh-stat-l" data-i18n="gh.s.repos">repositori publik</span></div>
+          <div class="gh-stat"><span class="gh-stat-n" id="gh-since">—</span><span class="gh-stat-l" data-i18n="gh.s.since">mulai aktif di GitHub</span></div>
+          <div class="gh-langs">
+            <span class="gh-stat-l" data-i18n="gh.s.langs">Bahasa utama per repositori</span>
+            <div class="lang-bar" id="lang-bar" aria-hidden="true"></div>
+            <ul class="lang-legend" id="lang-legend"></ul>
+          </div>
+        </div>
+
+        <div class="gh-filter" role="group" aria-label="Filter">
+          <button type="button" class="chip" data-filter="all" aria-pressed="true" data-i18n="gh.f.all">Semua</button>
+          <button type="button" class="chip" data-filter="web" aria-pressed="false" data-i18n="gh.f.web">Web</button>
+          <button type="button" class="chip" data-filter="iot" aria-pressed="false" data-i18n="gh.f.iot">IoT</button>
+          <button type="button" class="chip" data-filter="desktop" aria-pressed="false" data-i18n="gh.f.desktop">Desktop</button>
+        </div>
+
+        <div class="feat" id="feat"></div>
+
+        <h3 class="gh-sub" data-i18n="gh.more">Repositori lainnya</h3>
         <ul class="repos" id="repos">
           <li class="repo-empty" data-i18n="gh.loading">Memuat repositori…</li>
         </ul>
@@ -488,7 +511,8 @@
     </section>
   </main>
 
-  <script src="assets/js/i18n.js?v=9" defer></script>
-  <script src="assets/js/main.js?v=9" defer></script>
+  <script src="assets/js/i18n.js?v=11" defer></script>
+  <script src="assets/js/projects.js?v=11" defer></script>
+  <script src="assets/js/main.js?v=11" defer></script>
 </body>
 </html>

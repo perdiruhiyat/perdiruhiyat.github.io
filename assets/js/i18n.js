@@ -118,10 +118,20 @@ window.I18N = {
     "edu.s1": "Bachelor of Informatics Engineering (in progress), Bandung",
     "edu.s2": "Vocational diploma, Computer and Network Engineering, West Bandung",
 
-    "gh.title": "On GitHub",
-    "gh.note": "Recently updated repositories, pulled live from GitHub.",
+    "gh.title": "Code projects",
+    "gh.note": "University and personal projects I keep on GitHub: web apps, IoT, and desktop.",
+    "gh.s.repos": "public repositories",
+    "gh.s.since": "active on GitHub since",
+    "gh.s.langs": "Main language per repository",
+    "gh.f.all": "All",
+    "gh.f.web": "Web",
+    "gh.f.iot": "IoT",
+    "gh.f.desktop": "Desktop",
+    "gh.more": "Other repositories",
     "gh.loading": "Loading repositories…",
     "gh.all": "All repositories at github.com/perdiruhiyat",
+    "nav.code": "Code",
+    "nav.code2": "GitHub",
 
     "contact.title": "Got a network that needs sorting out?",
     "contact.wa": "Send a message on WhatsApp",
@@ -141,6 +151,8 @@ window.I18N = {
       menuOpen: "Menu",
       menuClose: "Tutup",
       noRepos: "Belum ada repositori publik.",
+      code: "Lihat kode", full: "Layar penuh", play: "Putar", pause: "Jeda",
+      role: "Peran", context: "Konteks", stack: "Teknologi", updatedL: "Diperbarui",
       repoFail: "Repositori belum bisa dimuat sekarang. Buka langsung di GitHub lewat tautan di bawah.",
       locale: "id-ID"
     },
@@ -155,6 +167,8 @@ window.I18N = {
       menuOpen: "Menu",
       menuClose: "Close",
       noRepos: "No public repositories yet.",
+      code: "View code", full: "Fullscreen", play: "Play", pause: "Pause",
+      role: "Role", context: "Context", stack: "Stack", updatedL: "Updated",
       repoFail: "Repositories can't be loaded right now. Open GitHub directly with the link below.",
       locale: "en-GB"
     }
