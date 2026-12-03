@@ -232,6 +232,44 @@ html[data-lang="en"] .lang-knob { transform: translateX(100%); }
 .hero-photo.is-real .photo-real { opacity: 1; }
 .hero-photo { cursor: pointer; }
 
+/* Tumpukan kartu foto */
+.photo-stack {
+  position: relative; width: clamp(220px, 24vw, 340px); aspect-ratio: 1;
+  margin: 0 28px 18px 0; cursor: pointer; outline: none;
+  opacity: 0;
+}
+.is-loaded .photo-stack { opacity: 1; transition: opacity 1.2s .3s; }
+.photo-stack:focus-visible .is-front { outline: 2px solid var(--led); outline-offset: 4px; }
+.pcard {
+  position: absolute; inset: 0; margin: 0;
+  border-radius: 14px; overflow: hidden; background: #111;
+  border: 1px solid #3a3a3a;
+  box-shadow: 0 40px 70px -30px rgba(0,0,0,.95);
+  transition: transform .9s var(--ease), filter .9s, opacity .5s;
+  will-change: transform;
+}
+.pcard img {
+  display: block; width: 100%; height: 100%; object-fit: cover;
+  filter: grayscale(1) contrast(1.06);
+  transition: filter .6s;
+}
+.pcard figcaption {
+  position: absolute; left: 12px; bottom: 12px;
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 5px 12px 5px 10px; border-radius: 999px;
+  background: rgba(0,0,0,.6); border: 1px solid rgba(255,255,255,.22);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  font-size: 13px; font-weight: 600; color: var(--white);
+}
+.pcard figcaption::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--led); box-shadow: 0 0 8px var(--led-glow); }
+.pcard.is-front { z-index: 2; transform: rotate(-3deg); }
+.pcard.is-back { z-index: 1; transform: translate(22px, -18px) rotate(5deg) scale(.93); filter: brightness(.5); }
+.pcard.is-back figcaption { opacity: 0; }
+.pcard.is-out { transform: translate(-58%, 6%) rotate(-14deg); }
+.photo-stack:hover .is-front img,
+.photo-stack:focus-visible .is-front img { filter: none; }
+@media (hover: none) { .pcard.is-front img { filter: none; } }
+
 /* Switch faceplate */
 .switch { position: relative; max-width: 1240px; width: 100%; margin: 0 auto; }
 .switch-plate {
@@ -826,6 +864,7 @@ html[data-lang="en"] .lang-knob { transform: translateX(100%); }
   .hero-inner { grid-template-columns: 1fr; }
   .hero-inner { gap: 24px; }
   .hero-photo { order: -1; width: 140px; }
+  .photo-stack { order: -1; width: 190px; margin: 10px 0 6px 0; }
   .contact-grid { grid-template-columns: 1fr; gap: 28px; }
   .photo-dither { image-rendering: auto; }
   .hero-photo.contact-photo { order: -1; width: 170px; }
@@ -868,6 +907,7 @@ html[data-lang="en"] .lang-knob { transform: translateX(100%); }
 @media (max-width: 520px) {
   body { font-size: 16px; }
   .hero-photo { width: 120px; }
+  .photo-stack { width: 170px; }
   .ru-ports li { font-size: 13px; }
   .tunnel { grid-template-columns: 1fr; justify-items: center; }
   .tunnel-multi { grid-template-columns: 1fr; gap: 14px; }

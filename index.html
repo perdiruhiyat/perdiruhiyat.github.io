@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=16">
+  <link rel="stylesheet" href="assets/css/style.css?v=17">
   <script>
     /* Pilih bahasa sebelum halaman tampil, supaya tidak berkedip */
     (function () {
@@ -85,10 +85,16 @@
           </div>
         </div>
 
-        <figure class="hero-photo" tabindex="0">
-          <img class="photo-dither" src="assets/img/photo-dither.png?v=4" alt="" width="360" height="500">
-          <img class="photo-real" src="assets/img/photo.webp?v=4" alt="Perdi Ruhiyat" width="720" height="1000">
-        </figure>
+        <div class="photo-stack" tabindex="0" role="button" data-i18n-aria="card.swap" aria-label="Ganti foto">
+          <figure class="pcard is-front">
+            <img src="assets/img/card-work.webp?v=1" alt="Perdi Ruhiyat memakai kemeja batik" data-i18n-alt="card.workAlt" width="800" height="800">
+            <figcaption data-i18n="card.work">Mode kerja</figcaption>
+          </figure>
+          <figure class="pcard is-back">
+            <img src="assets/img/card-off.webp?v=1" alt="Perdi Ruhiyat berpose dua jari di koridor" data-i18n-alt="card.offAlt" width="800" height="800">
+            <figcaption data-i18n="card.off">Mode santai</figcaption>
+          </figure>
+        </div>
       </div>
 
       <div class="switch">
@@ -517,8 +523,8 @@
     </section>
   </main>
 
-  <script src="assets/js/i18n.js?v=16" defer></script>
-  <script src="assets/js/projects.js?v=16" defer></script>
-  <script src="assets/js/main.js?v=16" defer></script>
+  <script src="assets/js/i18n.js?v=17" defer></script>
+  <script src="assets/js/projects.js?v=17" defer></script>
+  <script src="assets/js/main.js?v=17" defer></script>
 </body>
 </html>

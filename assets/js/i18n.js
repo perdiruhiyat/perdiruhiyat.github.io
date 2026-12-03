@@ -19,6 +19,11 @@ window.I18N = {
     "hero.contact": "Get in touch",
     "hero.projects": "See projects",
     "hero.uptime": "Uptime since Sep 2021",
+    "card.work": "At work",
+    "card.off": "Off duty",
+    "card.swap": "Switch photo",
+    "card.workAlt": "Perdi Ruhiyat in a batik shirt",
+    "card.offAlt": "Perdi Ruhiyat making peace signs in a corridor",
 
     "profile.title": "Profile",
     "profile.lede": "I look after the things people only notice when they stop working: networks, servers, workstations, and the systems that keep an office running.",

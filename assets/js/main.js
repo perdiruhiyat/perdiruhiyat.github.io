@@ -136,6 +136,41 @@
   });
 
   /* =========================================================
+     Kartu foto bergantian
+     ========================================================= */
+  const stack = $(".photo-stack");
+  if (stack) {
+    let busy = false, hovered = false, visible = true;
+    const swap = () => {
+      if (busy) return;
+      const front = $(".pcard.is-front", stack);
+      const back = $(".pcard.is-back", stack);
+      if (!front || !back) return;
+      busy = true;
+      if (reduceMotion) {
+        front.classList.replace("is-front", "is-back");
+        back.classList.replace("is-back", "is-front");
+        busy = false; return;
+      }
+      front.classList.add("is-out");
+      setTimeout(() => {
+        front.classList.remove("is-out");
+        front.classList.replace("is-front", "is-back");
+        back.classList.replace("is-back", "is-front");
+        setTimeout(() => { busy = false; }, 600);
+      }, 420);
+    };
+    stack.addEventListener("click", swap);
+    stack.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); swap(); } });
+    stack.addEventListener("mouseenter", () => { hovered = true; });
+    stack.addEventListener("mouseleave", () => { hovered = false; });
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(stack);
+    if (!reduceMotion) {
+      setInterval(() => { if (visible && !hovered && !document.hidden) swap(); }, 4500);
+    }
+  }
+
+  /* =========================================================
      Uptime karier (sejak 1 Sep 2021, WIB)
      ========================================================= */
   const uptimeEl = $("#uptime");
