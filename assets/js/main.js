@@ -268,6 +268,81 @@
   });
 
   /* =========================================================
+     Alur karier (traceroute)
+     ========================================================= */
+  const trace = $(".trace");
+  if (trace) {
+    const hops = $$(".hop", trace);
+    const line = $(".trace-line", trace);
+    const fill = $(".trace-fill", trace);
+    const pkt = $(".trace-pkt", trace);
+
+    const setHop = (hop, open) => {
+      const head = $(".hop-head", hop);
+      const panel = $(".hop-panel", hop);
+      head.setAttribute("aria-expanded", String(open));
+      hop.classList.toggle("is-open", open);
+      if (open) {
+        panel.hidden = false;
+        if (!reduceMotion) panel.animate([{ height: "0px", opacity: 0 }, { height: panel.scrollHeight + "px", opacity: 1 }], { duration: 460, easing: "cubic-bezier(.22,1,.36,1)" });
+      } else if (reduceMotion) {
+        panel.hidden = true;
+      } else {
+        const an = panel.animate([{ height: panel.scrollHeight + "px", opacity: 1 }, { height: "0px", opacity: 0 }], { duration: 340, easing: "cubic-bezier(.22,1,.36,1)" });
+        an.onfinish = () => { if (!hop.classList.contains("is-open")) panel.hidden = true; };
+      }
+      setTimeout(updateTrace, reduceMotion ? 0 : 480);
+    };
+    hops.forEach((hop, i) => {
+      const head = $(".hop-head", hop);
+      const panel = $(".hop-panel", hop);
+      panel.id = `hop-panel-${i + 1}`;
+      head.setAttribute("aria-controls", panel.id);
+      head.addEventListener("click", () => setHop(hop, !hop.classList.contains("is-open")));
+    });
+
+    // Tombol "Lihat detail proyek": lompat ke proyek dan buka
+    $$(".hop-goto", trace).forEach(btn => {
+      btn.addEventListener("click", () => {
+        const proj = $(`.proj[data-proj="${btn.dataset.goto}"]`);
+        if (!proj) return;
+        if (!proj.classList.contains("is-open")) openProj(proj, true);
+        proj.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+        $(".proj-head", proj).focus({ preventScroll: true });
+      });
+    });
+
+    // Garis menyala mengikuti scroll, hop yang dilewati ikut menyala
+    const dest = $(".trace-dest", trace);
+    function updateTrace() {
+      const vh = window.innerHeight;
+      // Panjang garis: dari hop pertama sampai titik tujuan
+      const tr = trace.getBoundingClientRect();
+      const f = $(".hop-n", trace).getBoundingClientRect();
+      const d = dest.getBoundingClientRect();
+      const y0 = f.top + f.height / 2 - tr.top;
+      const y1 = d.top + d.height / 2 - tr.top;
+      line.style.top = y0 + "px";
+      line.style.bottom = "auto";
+      line.style.height = Math.max(0, y1 - y0) + "px";
+      const lr = line.getBoundingClientRect();
+      const mark = vh * 0.62;
+      const prog = Math.max(0, Math.min(1, (mark - lr.top) / lr.height));
+      fill.style.transform = `scaleY(${prog})`;
+      pkt.style.transform = `translateY(${prog * lr.height - 5}px)`;
+      pkt.style.opacity = prog > 0 && prog < 1 ? "1" : "0";
+      hops.forEach(h => {
+        const n = $(".hop-n", h).getBoundingClientRect();
+        h.classList.toggle("is-passed", n.top + n.height / 2 <= mark);
+      });
+    }
+    let tTick = false;
+    window.addEventListener("scroll", () => { if (!tTick) { tTick = true; requestAnimationFrame(() => { tTick = false; updateTrace(); }); } }, { passive: true });
+    window.addEventListener("resize", updateTrace);
+    updateTrace();
+  }
+
+  /* =========================================================
      Penghitung angka
      ========================================================= */
   const countUp = el => {

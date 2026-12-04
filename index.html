@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=19">
+  <link rel="stylesheet" href="assets/css/style.css?v=22">
   <script>
     /* Pilih bahasa sebelum halaman tampil, supaya tidak berkedip */
     (function () {
@@ -133,47 +133,176 @@
     <section class="sec sec-exp" id="pengalaman" data-section>
       <div class="wrap">
         <h2 class="sec-title" data-i18n="exp.title">Pengalaman kerja</h2>
+        <p class="sec-note" data-i18n="exp.note">Dibaca seperti traceroute: setiap hop adalah satu titik dalam perjalanan karier saya. Klik untuk melihat detailnya.</p>
 
-        <ol class="timeline">
-          <li class="job">
-            <div class="job-when">
-              <span class="job-date" data-i18n="exp.j1.date">Sep 2021 — sekarang</span>
-              <span class="job-place">Padalarang, Bandung Barat</span>
-            </div>
-            <div class="job-body">
-              <h3>IT Support Technician</h3>
-              <p class="job-co">PT. Lotus Lingga Pratama</p>
-              <ul class="duties" data-collapsible data-visible="4">
-                <li data-i18n="exp.j1.d1">Instalasi, konfigurasi, dan pemeliharaan komputer, laptop, printer, serta perangkat pendukung operasional IT.</li>
-                <li data-i18n="exp.j1.d2">Troubleshooting perangkat keras, perangkat lunak, dan sistem operasi agar operasional perusahaan tetap lancar.</li>
-                <li data-i18n="exp.j1.d3">Instalasi, konfigurasi, dan pemeliharaan sistem CCTV berbasis IP serta perangkat pendukung pengawasan.</li>
-                <li data-i18n="exp.j1.d4">Mengelola infrastruktur jaringan: router, switch, access point, dan perangkat jaringan lainnya.</li>
-                <li data-i18n="exp.j1.d5">Konfigurasi dan pemeliharaan sistem telepon VoIP/PABX untuk komunikasi internal perusahaan.</li>
-                <li data-i18n="exp.j1.d6">Mengelola lingkungan virtualisasi untuk layanan dan aplikasi perusahaan.</li>
-                <li data-i18n="exp.j1.d7">Administrasi Windows Server, termasuk layanan, pengguna, dan konfigurasi sistem.</li>
-                <li data-i18n="exp.j1.d8">Mengelola penyimpanan data, backup, dan pemulihan data dengan Network Attached Storage (NAS).</li>
-                <li data-i18n="exp.j1.d9">Monitoring jaringan dan server untuk menjaga ketersediaan, stabilitas, dan performa layanan IT.</li>
-              </ul>
+        <div class="trace">
+          <p class="trace-cmd" aria-hidden="true"><span class="trace-prompt">$</span> traceroute perdi-ruhiyat</p>
+          <span class="trace-line" aria-hidden="true"><span class="trace-fill"></span><span class="trace-pkt"></span></span>
+          <ol class="hops">
+          <li class="hop hop-job">
+            <button class="hop-head" type="button" aria-expanded="false">
+              <span class="hop-n">1</span>
+              <span class="hop-main">
+                <span class="hop-title">IT Support Technician Intern</span>
+                <span class="hop-org">PT. Adhiloka Shobat Sewita, Jatinangor</span>
+              </span>
+              <span class="hop-kind" data-i18n="hop.k.job">Kerja</span>
+              <span class="hop-date" data-i18n="exp.j2.date">Jan — Apr 2020</span>
+              <span class="hop-icon" aria-hidden="true"></span>
+            </button>
+            <div class="hop-panel" hidden>
+              <div class="hop-body">
+                  <ul class="duties">
+                    <li data-i18n="exp.j2.d1">Membantu tim IT menangani masalah perangkat keras, perangkat lunak, dan jaringan dasar.</li>
+                    <li data-i18n="exp.j2.d2">Mendukung instalasi dan konfigurasi desktop, sistem operasi, dan aplikasi perkantoran.</li>
+                    <li data-i18n="exp.j2.d3">Ikut mengatur jaringan: pengkabelan LAN, pengecekan konektivitas, dan konfigurasi dasar router/switch.</li>
+                    <li data-i18n="exp.j2.d4">Membantu dokumentasi aset IT dan manajemen inventaris.</li>
+                  </ul>
+              </div>
             </div>
           </li>
-
-          <li class="job">
-            <div class="job-when">
-              <span class="job-date" data-i18n="exp.j2.date">Jan 2020 — Apr 2020</span>
-              <span class="job-place">Jatinangor, Sumedang</span>
-            </div>
-            <div class="job-body">
-              <h3>IT Support Technician Intern</h3>
-              <p class="job-co">PT. Adhiloka Shobat Sewita</p>
-              <ul class="duties">
-                <li data-i18n="exp.j2.d1">Membantu tim IT menangani masalah perangkat keras, perangkat lunak, dan jaringan dasar.</li>
-                <li data-i18n="exp.j2.d2">Mendukung instalasi dan konfigurasi desktop, sistem operasi, dan aplikasi perkantoran.</li>
-                <li data-i18n="exp.j2.d3">Ikut mengatur jaringan: pengkabelan LAN, pengecekan konektivitas, dan konfigurasi dasar router/switch.</li>
-                <li data-i18n="exp.j2.d4">Membantu dokumentasi aset IT dan manajemen inventaris.</li>
-              </ul>
+          <li class="hop hop-job">
+            <button class="hop-head" type="button" aria-expanded="false">
+              <span class="hop-n">2</span>
+              <span class="hop-main">
+                <span class="hop-title">IT Support Technician</span>
+                <span class="hop-org">PT. Lotus Lingga Pratama, Padalarang</span>
+              </span>
+              <span class="hop-kind" data-i18n="hop.k.job">Kerja</span>
+              <span class="hop-date" data-i18n="hop.d2">Sep 2021</span>
+              <span class="hop-icon" aria-hidden="true"></span>
+            </button>
+            <div class="hop-panel" hidden>
+              <div class="hop-body">
+                  <p class="hop-label" data-i18n="hop.duties">Tanggung jawab utama</p>
+                  <ul class="duties">
+                    <li data-i18n="exp.j1.d1">Instalasi, konfigurasi, dan pemeliharaan komputer, laptop, printer, serta perangkat pendukung operasional IT.</li>
+                    <li data-i18n="exp.j1.d2">Troubleshooting perangkat keras, perangkat lunak, dan sistem operasi agar operasional perusahaan tetap lancar.</li>
+                    <li data-i18n="exp.j1.d3">Instalasi, konfigurasi, dan pemeliharaan sistem CCTV berbasis IP serta perangkat pendukung pengawasan.</li>
+                    <li data-i18n="exp.j1.d4">Mengelola infrastruktur jaringan: router, switch, access point, dan perangkat jaringan lainnya.</li>
+                    <li data-i18n="exp.j1.d5">Konfigurasi dan pemeliharaan sistem telepon VoIP/PABX untuk komunikasi internal perusahaan.</li>
+                    <li data-i18n="exp.j1.d6">Mengelola lingkungan virtualisasi untuk layanan dan aplikasi perusahaan.</li>
+                    <li data-i18n="exp.j1.d7">Administrasi Windows Server, termasuk layanan, pengguna, dan konfigurasi sistem.</li>
+                    <li data-i18n="exp.j1.d8">Mengelola penyimpanan data, backup, dan pemulihan data dengan Network Attached Storage (NAS).</li>
+                    <li data-i18n="exp.j1.d9">Monitoring jaringan dan server untuk menjaga ketersediaan, stabilitas, dan performa layanan IT.</li>
+                  </ul>
+              </div>
             </div>
           </li>
-        </ol>
+          <li class="hop hop-proj">
+            <button class="hop-head" type="button" aria-expanded="false">
+              <span class="hop-n">3</span>
+              <span class="hop-main">
+                <span class="hop-title" data-i18n="p1.title">Setup infrastruktur IT pabrik baru</span>
+                <span class="hop-org">PT. Lotus Lingga Pratama</span>
+              </span>
+              <span class="hop-kind" data-i18n="hop.k.proj">Proyek</span>
+              <span class="hop-date" data-i18n="hop.d3">Akhir 2021 — Feb 2022</span>
+              <span class="hop-icon" aria-hidden="true"></span>
+            </button>
+            <div class="hop-panel" hidden>
+              <div class="hop-body">
+                  <p class="hop-text" data-i18n="hop.b3">Dibangun dari nol: 250 CCTV, 180 komputer, 50 telepon PABX, dan 12 akses kontrol, lalu berlanjut dengan penarikan kabel dan CCTV tambahan setelah produksi berjalan.</p>
+                  <button type="button" class="hop-goto" data-goto="p1" data-i18n="hop.goto">Lihat detail proyek</button>
+              </div>
+            </div>
+          </li>
+          <li class="hop hop-proj">
+            <button class="hop-head" type="button" aria-expanded="false">
+              <span class="hop-n">4</span>
+              <span class="hop-main">
+                <span class="hop-title" data-i18n="hop.t4">Upgrade RouterOS v7 dan migrasi WireGuard</span>
+                <span class="hop-org">PT. Lotus Lingga Pratama</span>
+              </span>
+              <span class="hop-kind" data-i18n="hop.k.proj">Proyek</span>
+              <span class="hop-date">2022</span>
+              <span class="hop-icon" aria-hidden="true"></span>
+            </button>
+            <div class="hop-panel" hidden>
+              <div class="hop-body">
+                  <p class="hop-text" data-i18n="hop.b4">Semua router di-upgrade ke RouterOS v7, lalu VPN site-to-site ke Surabaya, Bandung, dan Semarang dipindah dari L2TP ke WireGuard. Semuanya saya uji dulu di simulasi.</p>
+                  <button type="button" class="hop-goto" data-goto="p3" data-i18n="hop.goto">Lihat detail proyek</button>
+              </div>
+            </div>
+          </li>
+          <li class="hop hop-proj">
+            <button class="hop-head" type="button" aria-expanded="false">
+              <span class="hop-n">5</span>
+              <span class="hop-main">
+                <span class="hop-title" data-i18n="hop.t5">Migrasi static routing ke OSPF</span>
+                <span class="hop-org">PT. Lotus Lingga Pratama</span>
+              </span>
+              <span class="hop-kind" data-i18n="hop.k.proj">Proyek</span>
+              <span class="hop-date" data-i18n="hop.d5">2022, sebulan kemudian</span>
+              <span class="hop-icon" aria-hidden="true"></span>
+            </button>
+            <div class="hop-panel" hidden>
+              <div class="hop-body">
+                  <p class="hop-text" data-i18n="hop.b5">Rute antar kantor kini dikelola otomatis lewat OSPF di kantor pusat dan semua cabang.</p>
+                  <button type="button" class="hop-goto" data-goto="p4" data-i18n="hop.goto">Lihat detail proyek</button>
+              </div>
+            </div>
+          </li>
+          <li class="hop hop-proj">
+            <button class="hop-head" type="button" aria-expanded="false">
+              <span class="hop-n">6</span>
+              <span class="hop-main">
+                <span class="hop-title" data-i18n="p2.title">Setup infrastruktur IT kantor cabang Bandung</span>
+                <span class="hop-org">PT. Lotus Lingga Pratama</span>
+              </span>
+              <span class="hop-kind" data-i18n="hop.k.proj">Proyek</span>
+              <span class="hop-date">2023</span>
+              <span class="hop-icon" aria-hidden="true"></span>
+            </button>
+            <div class="hop-panel" hidden>
+              <div class="hop-body">
+                  <p class="hop-text" data-i18n="hop.b6">Dibangun dari nol: 12 CCTV, 5 IP Phone, 3 komputer, serta jaringan LAN dan internet.</p>
+                  <button type="button" class="hop-goto" data-goto="p2" data-i18n="hop.goto">Lihat detail proyek</button>
+              </div>
+            </div>
+          </li>
+          <li class="hop hop-proj">
+            <button class="hop-head" type="button" aria-expanded="false">
+              <span class="hop-n">7</span>
+              <span class="hop-main">
+                <span class="hop-title" data-i18n="p6.title">Pemasangan CCTV ruko Surabaya</span>
+                <span class="hop-org">PT. Lotus Lingga Pratama</span>
+              </span>
+              <span class="hop-kind" data-i18n="hop.k.proj">Proyek</span>
+              <span class="hop-date" data-i18n="p6.kind">Awal 2024</span>
+              <span class="hop-icon" aria-hidden="true"></span>
+            </button>
+            <div class="hop-panel" hidden>
+              <div class="hop-body">
+                  <p class="hop-text" data-i18n="hop.b7">Instalasi dan konfigurasi sistem CCTV berbasis IP di ruko cabang Surabaya.</p>
+                  <button type="button" class="hop-goto" data-goto="p6" data-i18n="hop.goto">Lihat detail proyek</button>
+              </div>
+            </div>
+          </li>
+          <li class="hop hop-proj">
+            <button class="hop-head" type="button" aria-expanded="false">
+              <span class="hop-n">8</span>
+              <span class="hop-main">
+                <span class="hop-title" data-i18n="hop.t8">Implementasi Tactical RMM</span>
+                <span class="hop-org">PT. Lotus Lingga Pratama</span>
+              </span>
+              <span class="hop-kind" data-i18n="hop.k.proj">Proyek</span>
+              <span class="hop-date" data-i18n="hop.d8">Awal 2026</span>
+              <span class="hop-icon" aria-hidden="true"></span>
+            </button>
+            <div class="hop-panel" hidden>
+              <div class="hop-body">
+                  <p class="hop-text" data-i18n="hop.b8">Pengelolaan dan monitoring perangkat secara terpusat untuk remote troubleshooting, pembaruan, dan pemeliharaan.</p>
+                  <button type="button" class="hop-goto" data-goto="p5" data-i18n="hop.goto">Lihat detail proyek</button>
+              </div>
+            </div>
+          </li>
+          </ol>
+          <div class="trace-end">
+            <span class="trace-dest" aria-hidden="true"></span>
+            <p><strong data-i18n="hop.now">Sekarang</strong> <span data-i18n="hop.nowv">IT Support Technician di PT. Lotus Lingga Pratama, sambil kuliah S1 Teknik Informatika.</span></p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -273,7 +402,7 @@
         <p class="sec-note" data-i18n="proj.note">Klik proyek untuk melihat detailnya.</p>
 
         <div class="projects">
-          <article class="proj is-open">
+          <article class="proj is-open" data-proj="p1">
             <button class="proj-head" type="button" aria-expanded="true">
               <span class="proj-title" data-i18n="p1.title">Setup infrastruktur IT pabrik baru</span>
               <span class="proj-kind" data-i18n="p1.kind">Akhir 2021 — Feb 2022, dari nol</span>
@@ -297,7 +426,7 @@
             </div>
           </article>
 
-          <article class="proj">
+          <article class="proj" data-proj="p3">
             <button class="proj-head" type="button" aria-expanded="false">
               <span class="proj-title" data-i18n="p3.title">Migrasi VPN site-to-site</span>
               <span class="proj-kind" data-i18n="p3.kind">2022, L2TP ke WireGuard, MikroTik RouterOS</span>
@@ -324,7 +453,7 @@
             </div>
           </article>
 
-          <article class="proj">
+          <article class="proj" data-proj="p4">
             <button class="proj-head" type="button" aria-expanded="false">
               <span class="proj-title" data-i18n="p4.title">Migrasi infrastruktur routing MikroTik</span>
               <span class="proj-kind" data-i18n="p4.kind">RouterOS 6 ke 7, static ke OSPF</span>
@@ -346,7 +475,7 @@
             </div>
           </article>
 
-          <article class="proj">
+          <article class="proj" data-proj="p2">
             <button class="proj-head" type="button" aria-expanded="false">
               <span class="proj-title" data-i18n="p2.title">Setup infrastruktur IT kantor cabang Bandung</span>
               <span class="proj-kind" data-i18n="p2.kind">2023, dari nol</span>
@@ -367,7 +496,7 @@
             </div>
           </article>
 
-          <article class="proj">
+          <article class="proj" data-proj="p6">
             <button class="proj-head" type="button" aria-expanded="false">
               <span class="proj-title" data-i18n="p6.title">Pemasangan CCTV ruko Surabaya</span>
               <span class="proj-kind" data-i18n="p6.kind">Awal 2024</span>
@@ -385,7 +514,7 @@
               </div>
             </div>
           </article>
-          <article class="proj">
+          <article class="proj" data-proj="p5">
             <button class="proj-head" type="button" aria-expanded="false">
               <span class="proj-title" data-i18n="p5.title">Implementasi Remote Monitoring &amp; Management</span>
               <span class="proj-kind" data-i18n="p5.kind">Awal 2026, Tactical RMM</span>
@@ -542,9 +671,9 @@
     </section>
   </main>
 
-  <script src="assets/js/i18n.js?v=19" defer></script>
-  <script src="assets/js/projects.js?v=19" defer></script>
-  <script src="assets/js/main.js?v=19" defer></script>
+  <script src="assets/js/i18n.js?v=22" defer></script>
+  <script src="assets/js/projects.js?v=22" defer></script>
+  <script src="assets/js/main.js?v=22" defer></script>
   <!-- Statistik pengunjung: GoatCounter (tanpa cookie). Dasbor: https://perdiruhiyat.goatcounter.com -->
   <script data-goatcounter="https://perdiruhiyat.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
