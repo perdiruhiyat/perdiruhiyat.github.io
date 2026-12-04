@@ -377,6 +377,53 @@ html[data-lang="en"] .lang-knob { transform: translateX(100%); }
 }
 .duties-toggle:hover { color: #555; border-color: #555; }
 
+/* Riwayat kerja: grafik masa kerja */
+.jobs { --lab: 300px; }
+.gantt { position: relative; padding-top: 34px; border-bottom: 1px solid var(--ink); }
+.gantt-axis { position: absolute; top: 0; bottom: 0; left: calc(var(--lab) + 28px); right: 0; pointer-events: none; }
+.tick { position: absolute; top: 0; bottom: 0; border-left: 1px dashed #c4c4c4; }
+.tick span { position: absolute; top: 2px; left: 6px; font-size: 13px; font-weight: 600; color: #777; font-variant-numeric: tabular-nums; }
+.tick.is-now { border-left: 1px solid var(--led); }
+.tick.is-now span { color: #9a6400; }
+.gantt-row {
+  position: relative; width: 100%; display: grid; grid-template-columns: var(--lab) 1fr; gap: 28px; align-items: center;
+  padding: 18px 0; background: none; border: 0; border-top: 1px solid #cfcfcf; cursor: pointer; text-align: left;
+  font: inherit; color: inherit;
+}
+.gantt-row:first-of-type { border-top-color: var(--ink); }
+.gantt-label { display: flex; flex-direction: column; }
+.gantt-role { font-weight: 700; font-size: 18px; font-variation-settings: "wdth" 110; line-height: 1.2; color: #777; transition: color .25s; }
+.gantt-co { margin-top: 3px; font-size: 14px; color: #888; }
+.gantt-row[aria-selected="true"] .gantt-role { color: var(--ink); }
+.gantt-row[aria-selected="true"] .gantt-co { color: #555; }
+.gantt-row:hover .gantt-role { color: var(--ink); }
+.gantt-track { position: relative; height: 30px; }
+.gantt-bar {
+  position: absolute; top: 0; height: 100%; min-width: 12px; border-radius: 3px;
+  background: #b9b9b9; width: 0;
+  transition: width 1.3s var(--ease), background-color .3s;
+}
+.gantt-row[aria-selected="true"] .gantt-bar { background: var(--ink); }
+.gantt-row:hover .gantt-bar { background: #555; }
+.gantt-row[aria-selected="true"]:hover .gantt-bar { background: var(--ink); }
+.gantt-bar.is-live::after {
+  content: ""; position: absolute; right: -6px; top: 50%; width: 12px; height: 12px; margin-top: -6px; border-radius: 50%;
+  background: var(--led); box-shadow: 0 0 0 4px rgba(255,176,32,.2), 0 0 12px var(--led-glow);
+  animation: dest 2.2s ease-in-out infinite;
+}
+
+.job-detail { padding-top: 36px; }
+.jd-head { display: grid; grid-template-columns: 1fr auto; gap: 24px 48px; align-items: end; }
+.jd-role { font-size: clamp(26px, 3vw, 38px); font-weight: 800; line-height: 1.05; font-variation-settings: "wdth" 118; letter-spacing: -.02em; }
+.jd-co { margin-top: 6px; color: #555; }
+.jd-meta { display: flex; gap: 36px; margin: 0; }
+.jd-meta dt { font-size: 13px; color: #777; }
+.jd-meta dd { margin: 2px 0 0; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.jd-duties { margin-top: 28px; columns: 2; column-gap: 48px; display: block; max-width: none; }
+.jd-duties li { break-inside: avoid; margin-bottom: 12px; }
+.jd-link { display: inline-block; margin-top: 18px; font-weight: 700; text-decoration: none; border-bottom: 2px solid var(--ink); padding-bottom: 2px; }
+.jd-link:hover { color: #555; border-color: #555; }
+
 /* Alur karier: traceroute */
 .trace { position: relative; --node: 44px; }
 .trace-cmd {
@@ -398,7 +445,7 @@ html[data-lang="en"] .lang-knob { transform: translateX(100%); }
 .hop { position: relative; }
 .hop + .hop .hop-head { border-top: 1px solid #d6d6d6; }
 .hop-head {
-  width: 100%; display: grid; grid-template-columns: var(--node) 1fr auto 190px 24px; align-items: center; gap: 20px;
+  width: 100%; display: grid; grid-template-columns: var(--node) 1fr 190px 24px; align-items: center; gap: 20px;
   padding: 18px 0; background: none; border: 0; cursor: pointer; text-align: left; font: inherit; color: inherit;
   background-clip: content-box;
 }
@@ -406,7 +453,7 @@ html[data-lang="en"] .lang-knob { transform: translateX(100%); }
 .hop-n {
   position: relative; z-index: 1;
   display: grid; place-items: center; width: var(--node); height: 34px;
-  background: var(--paper); border: 1.5px solid var(--ink); border-radius: 4px;
+  background: var(--white); border: 1.5px solid var(--ink); border-radius: 4px;
   font-weight: 800; font-size: 15px; font-variant-numeric: tabular-nums;
   transition: background-color .35s, color .35s;
 }
@@ -971,6 +1018,11 @@ html[data-lang="en"] .lang-knob { transform: translateX(100%); }
 
   .job, .edu li, .contact-list li { grid-template-columns: 1fr; gap: 10px; }
   .trace { --node: 36px; }
+  .jobs { --lab: 1fr; }
+  .gantt-axis { left: 0; }
+  .gantt-row { grid-template-columns: 1fr; gap: 10px; }
+  .jd-head { grid-template-columns: 1fr; }
+  .jd-duties { columns: 1; }
   .hop-head { grid-template-columns: var(--node) 1fr 18px; gap: 4px 14px; align-items: start; }
   .hop-n { height: 30px; font-size: 14px; }
   .hop-kind { display: none; }

@@ -268,6 +268,76 @@
   });
 
   /* =========================================================
+     Riwayat kerja: grafik masa kerja
+     ========================================================= */
+  const gantt = $(".gantt");
+  if (gantt) {
+    const rows = $$(".gantt-row", gantt);
+    const axis = $("#gantt-axis");
+    const parseD = v => v === "now" ? Date.now() : Date.parse(v + "T00:00:00+07:00");
+    const startT = Date.parse("2020-01-01T00:00:00+07:00");
+    const nowYear = new Date().getFullYear();
+    const endT = Date.parse(`${nowYear + 1}-01-01T00:00:00+07:00`);
+    const pct = t => ((t - startT) / (endT - startT)) * 100;
+
+    // Garis tahun + penanda "sekarang"
+    for (let y = 2020; y <= nowYear; y++) {
+      const tk = document.createElement("span"); tk.className = "tick";
+      tk.style.left = pct(Date.parse(`${y}-01-01T00:00:00+07:00`)) + "%";
+      const lb = document.createElement("span"); lb.textContent = String(y);
+      tk.append(lb); axis.append(tk);
+    }
+
+    const placeBars = grow => rows.forEach(r => {
+      const bar = $(".gantt-bar", r);
+      const a = parseD(r.dataset.start), b = parseD(r.dataset.end);
+      bar.style.left = pct(a) + "%";
+      if (grow) bar.style.width = Math.max(0, pct(b) - pct(a)) + "%";
+    });
+    placeBars(false);
+    if (reduceMotion || !("IntersectionObserver" in window)) placeBars(true);
+    else {
+      const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { placeBars(true); io.disconnect(); } }, { threshold: 0.4 });
+      io.observe(gantt);
+    }
+
+    // Lama bekerja
+    const fillDur = () => $$("[data-dur]").forEach(dd => {
+      const [a, b] = dd.dataset.dur.split("|");
+      const d1 = new Date(parseD(a)), d2 = new Date(parseD(b));
+      let m = (d2.getFullYear() - d1.getFullYear()) * 12 + (d2.getMonth() - d1.getMonth()) + (d2.getDate() >= d1.getDate() ? 0 : -1);
+      if (b !== "now") m += 1; // periode inklusif, mis. Jan–Apr = 4 bulan
+      dd.textContent = ui().dur(Math.floor(m / 12), m % 12);
+    });
+    fillDur(); onLang(fillDur);
+
+    // Tab
+    const select = row => {
+      rows.forEach(r => {
+        const on = r === row;
+        r.setAttribute("aria-selected", String(on));
+        r.tabIndex = on ? 0 : -1;
+        const panel = document.getElementById(r.getAttribute("aria-controls"));
+        if (on && panel.hidden) {
+          panel.hidden = false;
+          if (!reduceMotion) panel.animate([{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }], { duration: 380, easing: "cubic-bezier(.22,1,.36,1)" });
+        } else if (!on) panel.hidden = true;
+      });
+    };
+    rows.forEach((r, i) => {
+      r.tabIndex = r.getAttribute("aria-selected") === "true" ? 0 : -1;
+      r.addEventListener("click", () => select(r));
+      r.addEventListener("keydown", e => {
+        if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+          e.preventDefault();
+          const n = rows[(i + (e.key === "ArrowDown" ? 1 : rows.length - 1)) % rows.length];
+          select(n); n.focus();
+        }
+      });
+    });
+  }
+
+  /* =========================================================
      Alur karier (traceroute)
      ========================================================= */
   const trace = $(".trace");
@@ -320,7 +390,8 @@
       // Panjang garis: dari hop pertama sampai titik tujuan
       const tr = trace.getBoundingClientRect();
       const f = $(".hop-n", trace).getBoundingClientRect();
-      const d = dest.getBoundingClientRect();
+      const nodes = $$(".hop-n", trace);
+      const d = (dest || nodes[nodes.length - 1]).getBoundingClientRect();
       const y0 = f.top + f.height / 2 - tr.top;
       const y1 = d.top + d.height / 2 - tr.top;
       line.style.top = y0 + "px";

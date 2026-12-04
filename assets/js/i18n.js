@@ -17,7 +17,7 @@ window.I18N = {
 
     "hero.role": "IT Support Technician in Padalarang, West Bandung. More than five years of keeping computers, networks, servers, CCTV, and office phones up and running.",
     "hero.contact": "Get in touch",
-    "hero.projects": "See experience",
+    "hero.projects": "See projects",
     "hero.uptime": "Uptime since Sep 2021",
     "card.work": "At work",
     "card.off": "Off duty",
@@ -35,7 +35,11 @@ window.I18N = {
     "facts.studyv": "Informatics Engineering, Universitas Teknologi Bandung",
 
     "exp.title": "Work experience",
-    "exp.note": "My jobs and projects, in order from the earliest. Click one to see the details.",
+    "exp.note": "My working years on one timeline. Pick a role to see what I do there.",
+    "jd.period": "Period",
+    "jd.length": "Length",
+    "jd.projects": "See the 6 projects I've worked on here",
+    "proj.note2": "Projects at PT. Lotus Lingga Pratama, from the earliest. Click one to see the details.",
     "hop.k.job": "Job",
     "hop.k.proj": "Project",
     "hop.goto": "See project details",
@@ -189,7 +193,8 @@ window.I18N = {
       code: "Lihat kode", full: "Layar penuh", play: "Putar", pause: "Jeda",
       role: "Peran", context: "Konteks", stack: "Teknologi", updatedL: "Diperbarui",
       repoFail: "Repositori belum bisa dimuat sekarang. Buka langsung di GitHub lewat tautan di bawah.",
-      locale: "id-ID"
+      locale: "id-ID",
+      dur: (y, m) => [y ? `${y} tahun` : "", m ? `${m} bulan` : ""].filter(Boolean).join(" ") || "kurang dari sebulan"
     },
     en: {
       title: "Perdi Ruhiyat — IT Support Technician",
@@ -205,7 +210,8 @@ window.I18N = {
       code: "View code", full: "Fullscreen", play: "Play", pause: "Pause",
       role: "Role", context: "Context", stack: "Stack", updatedL: "Updated",
       repoFail: "Repositories can't be loaded right now. Open GitHub directly with the link below.",
-      locale: "en-GB"
+      locale: "en-GB",
+      dur: (y, m) => [y ? `${y} yr${y > 1 ? "s" : ""}` : "", m ? `${m} mo${m > 1 ? "s" : ""}` : ""].filter(Boolean).join(" ") || "under a month"
     }
   },
 
