@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=22">
+  <link rel="stylesheet" href="assets/css/style.css?v=24">
   <script>
     /* Pilih bahasa sebelum halaman tampil, supaya tidak berkedip */
     (function () {
@@ -42,7 +42,6 @@
     <a class="cable-node" href="#profil" data-target="profil"><span data-i18n="nav.profile">Profil</span></a>
     <a class="cable-node" href="#pengalaman" data-target="pengalaman"><span data-i18n="nav.exp">Pengalaman</span></a>
     <a class="cable-node" href="#topologi" data-target="topologi"><span data-i18n="nav.topo">Topologi</span></a>
-    <a class="cable-node" href="#proyek" data-target="proyek"><span data-i18n="nav.proj">Proyek</span></a>
     <a class="cable-node" href="#kompetensi" data-target="kompetensi"><span data-i18n="nav.skills">Kompetensi</span></a>
     <a class="cable-node" href="#pendidikan" data-target="pendidikan"><span data-i18n="nav.edu">Pendidikan</span></a>
     <a class="cable-node" href="#github" data-target="github"><span data-i18n="nav.code">Kode</span></a>
@@ -61,7 +60,6 @@
     </div>
     <div class="bar-links" id="menu">
       <a href="#pengalaman" data-i18n="nav.exp">Pengalaman</a>
-      <a href="#proyek" data-i18n="nav.proj">Proyek</a>
       <a href="#kompetensi" data-i18n="nav.skills">Kompetensi</a>
       <a href="#github" data-i18n="nav.code2">GitHub</a>
       <a href="#kontak" data-i18n="nav.contact">Kontak</a>
@@ -81,7 +79,7 @@
           <p class="hero-role" data-i18n="hero.role">IT Support Technician di Padalarang, Bandung Barat. Lebih dari lima tahun menjaga komputer, jaringan, server, CCTV, dan telepon kantor tetap berjalan.</p>
           <div class="hero-actions">
             <a class="btn btn-light" href="#kontak" data-i18n="hero.contact">Hubungi saya</a>
-            <a class="btn btn-ghost" href="#proyek" data-i18n="hero.projects">Lihat proyek</a>
+            <a class="btn btn-ghost" href="#pengalaman" data-i18n="hero.projects">Lihat pengalaman</a>
           </div>
         </div>
 
@@ -133,7 +131,7 @@
     <section class="sec sec-exp" id="pengalaman" data-section>
       <div class="wrap">
         <h2 class="sec-title" data-i18n="exp.title">Pengalaman kerja</h2>
-        <p class="sec-note" data-i18n="exp.note">Dibaca seperti traceroute: setiap hop adalah satu titik dalam perjalanan karier saya. Klik untuk melihat detailnya.</p>
+        <p class="sec-note" data-i18n="exp.note">Pekerjaan dan proyek saya, diurutkan dari yang paling awal. Klik untuk melihat detailnya.</p>
 
         <div class="trace">
           <p class="trace-cmd" aria-hidden="true"><span class="trace-prompt">$</span> traceroute perdi-ruhiyat</p>
@@ -202,8 +200,20 @@
             </button>
             <div class="hop-panel" hidden>
               <div class="hop-body">
-                  <p class="hop-text" data-i18n="hop.b3">Dibangun dari nol: 250 CCTV, 180 komputer, 50 telepon PABX, dan 12 akses kontrol, lalu berlanjut dengan penarikan kabel dan CCTV tambahan setelah produksi berjalan.</p>
-                  <button type="button" class="hop-goto" data-goto="p1" data-i18n="hop.goto">Lihat detail proyek</button>
+    <div class="proj-inner">
+                    <div class="inventory">
+                      <div class="inv"><span class="inv-n" data-count="250">250</span><span class="inv-l" data-i18n="inv.cctv">unit CCTV</span></div>
+                      <div class="inv"><span class="inv-n" data-count="180">180</span><span class="inv-l" data-i18n="inv.pc">unit komputer</span></div>
+                      <div class="inv"><span class="inv-n" data-count="50">50</span><span class="inv-l" data-i18n="inv.pabx">telepon internal PABX</span></div>
+                      <div class="inv"><span class="inv-n" data-count="12">12</span><span class="inv-l" data-i18n="inv.acc">unit akses kontrol</span></div>
+                    </div>
+                    <ul class="proj-list">
+                      <li data-i18n="p1.l1">Berpartisipasi membangun infrastruktur IT dari awal untuk operasional pabrik.</li>
+                      <li data-i18n="p1.l2">Instalasi dan konfigurasi CCTV, komputer, akses kontrol, dan telepon internal.</li>
+                      <li data-i18n="p1.l3">Membangun dan memastikan kesiapan jaringan LAN serta konektivitas internet.</li>
+                      <li data-i18n="p1.l4">Setelah pabrik mulai produksi, pekerjaan berlanjut: masih banyak penarikan kabel jaringan dan pemasangan CCTV tambahan.</li>
+                    </ul>
+                  </div>
               </div>
             </div>
           </li>
@@ -211,7 +221,7 @@
             <button class="hop-head" type="button" aria-expanded="false">
               <span class="hop-n">4</span>
               <span class="hop-main">
-                <span class="hop-title" data-i18n="hop.t4">Upgrade RouterOS v7 dan migrasi WireGuard</span>
+                <span class="hop-title" data-i18n="p3.title">Migrasi VPN site-to-site</span>
                 <span class="hop-org">PT. Lotus Lingga Pratama</span>
               </span>
               <span class="hop-kind" data-i18n="hop.k.proj">Proyek</span>
@@ -220,8 +230,23 @@
             </button>
             <div class="hop-panel" hidden>
               <div class="hop-body">
-                  <p class="hop-text" data-i18n="hop.b4">Semua router di-upgrade ke RouterOS v7, lalu VPN site-to-site ke Surabaya, Bandung, dan Semarang dipindah dari L2TP ke WireGuard. Semuanya saya uji dulu di simulasi.</p>
-                  <button type="button" class="hop-goto" data-goto="p3" data-i18n="hop.goto">Lihat detail proyek</button>
+    <div class="proj-inner">
+                    <div class="tunnel-multi">
+                      <div class="site site-hq"><span class="site-box"></span><span data-i18n="topo.hq">Kantor pusat</span></div>
+                      <div class="trows">
+                        <div class="trow"><div class="tunnel-pipe"><i class="pkt"></i><i class="pkt"></i></div><div class="site"><span class="site-box"></span><span>Surabaya</span></div></div>
+                        <div class="trow"><div class="tunnel-pipe"><i class="pkt"></i><i class="pkt"></i></div><div class="site"><span class="site-box"></span><span>Bandung</span></div></div>
+                        <div class="trow"><div class="tunnel-pipe"><i class="pkt"></i><i class="pkt"></i></div><div class="site"><span class="site-box"></span><span>Semarang</span></div></div>
+                      </div>
+                      <p class="tunnel-legend"><s>L2TP</s> <span class="arrow arrow-sm" aria-hidden="true"></span> WireGuard</p>
+                    </div>
+                    <ul class="proj-list">
+                      <li data-i18n="p3.l1">Merancang dan menguji sendiri konfigurasinya di lingkungan simulasi sebelum diterapkan ke jaringan produksi.</li>
+                      <li data-i18n="p3.l2">Memigrasikan VPN site-to-site dari L2TP ke WireGuard di MikroTik RouterOS untuk semua kantor cabang: Surabaya, Bandung, dan Semarang, setelah semua router di-upgrade ke RouterOS v7.</li>
+                      <li data-i18n="p3.l3">Konfigurasi tunnel, peer, dan routing agar komunikasi antarlokasi aman dan stabil.</li>
+                      <li data-i18n="p3.l4">Uji konektivitas end-to-end dan validasi konfigurasi supaya migrasi tidak mengganggu operasional.</li>
+                    </ul>
+                  </div>
               </div>
             </div>
           </li>
@@ -229,17 +254,27 @@
             <button class="hop-head" type="button" aria-expanded="false">
               <span class="hop-n">5</span>
               <span class="hop-main">
-                <span class="hop-title" data-i18n="hop.t5">Migrasi static routing ke OSPF</span>
+                <span class="hop-title" data-i18n="p4.title">Migrasi infrastruktur routing MikroTik</span>
                 <span class="hop-org">PT. Lotus Lingga Pratama</span>
               </span>
               <span class="hop-kind" data-i18n="hop.k.proj">Proyek</span>
-              <span class="hop-date" data-i18n="hop.d5">2022, sebulan kemudian</span>
+              <span class="hop-date">2022</span>
               <span class="hop-icon" aria-hidden="true"></span>
             </button>
             <div class="hop-panel" hidden>
               <div class="hop-body">
-                  <p class="hop-text" data-i18n="hop.b5">Rute antar kantor kini dikelola otomatis lewat OSPF di kantor pusat dan semua cabang.</p>
-                  <button type="button" class="hop-goto" data-goto="p4" data-i18n="hop.goto">Lihat detail proyek</button>
+    <div class="proj-inner">
+                    <div class="shift">
+                      <div class="shift-row"><span class="from">RouterOS v6</span><span class="arrow" aria-hidden="true"></span><span class="to">RouterOS v7</span></div>
+                      <div class="shift-row"><span class="from">Static routing</span><span class="arrow" aria-hidden="true"></span><span class="to">Dynamic routing (OSPF)</span></div>
+                    </div>
+                    <ul class="proj-list">
+                      <li data-i18n="p4.l0">Menguji sendiri seluruh proses migrasi di lingkungan simulasi, lalu menerapkannya di kantor pusat dan semua kantor cabang.</li>
+                      <li data-i18n="p4.l1">Tahap pertama: upgrade MikroTik RouterOS dari versi 6 ke versi 7 di semua router. Ini dikerjakan sebelum migrasi VPN, karena WireGuard baru tersedia di RouterOS v7.</li>
+                      <li data-i18n="p4.l2">Tahap kedua, sekitar sebulan setelah tunnel WireGuard berjalan: migrasi routing dari static ke OSPF untuk pengelolaan rute yang lebih efisien, skalabel, dan andal.</li>
+                      <li data-i18n="p4.l3">Konfigurasi parameter OSPF dan validasi konektivitas antarlokasi setelah migrasi.</li>
+                    </ul>
+                  </div>
               </div>
             </div>
           </li>
@@ -256,8 +291,17 @@
             </button>
             <div class="hop-panel" hidden>
               <div class="hop-body">
-                  <p class="hop-text" data-i18n="hop.b6">Dibangun dari nol: 12 CCTV, 5 IP Phone, 3 komputer, serta jaringan LAN dan internet.</p>
-                  <button type="button" class="hop-goto" data-goto="p2" data-i18n="hop.goto">Lihat detail proyek</button>
+    <div class="proj-inner">
+                    <div class="inventory">
+                      <div class="inv"><span class="inv-n" data-count="12">12</span><span class="inv-l" data-i18n="inv.cctv">unit CCTV</span></div>
+                      <div class="inv"><span class="inv-n" data-count="5">5</span><span class="inv-l">IP Phone</span></div>
+                      <div class="inv"><span class="inv-n" data-count="3">3</span><span class="inv-l" data-i18n="inv.pc">unit komputer</span></div>
+                    </div>
+                    <ul class="proj-list">
+                      <li data-i18n="p2.l1">Berpartisipasi membangun infrastruktur IT dari awal untuk operasional kantor cabang Bandung.</li>
+                      <li data-i18n="p2.l2">Membangun dan mengelola jaringan LAN serta konektivitas internet.</li>
+                    </ul>
+                  </div>
               </div>
             </div>
           </li>
@@ -274,8 +318,15 @@
             </button>
             <div class="hop-panel" hidden>
               <div class="hop-body">
-                  <p class="hop-text" data-i18n="hop.b7">Instalasi dan konfigurasi sistem CCTV berbasis IP di ruko cabang Surabaya.</p>
-                  <button type="button" class="hop-goto" data-goto="p6" data-i18n="hop.goto">Lihat detail proyek</button>
+    <div class="proj-inner">
+                    <dl class="proj-facts">
+                      <div><dt data-i18n="p6.f1">Lokasi</dt><dd data-i18n="p6.f1v">Ruko cabang Surabaya</dd></div>
+                      <div><dt data-i18n="p6.f2">Lingkup</dt><dd data-i18n="p6.f2v">Instalasi CCTV IP</dd></div>
+                    </dl>
+                    <ul class="proj-list">
+                      <li data-i18n="p6.l1">Instalasi dan konfigurasi sistem CCTV berbasis IP di ruko cabang Surabaya.</li>
+                    </ul>
+                  </div>
               </div>
             </div>
           </li>
@@ -283,7 +334,7 @@
             <button class="hop-head" type="button" aria-expanded="false">
               <span class="hop-n">8</span>
               <span class="hop-main">
-                <span class="hop-title" data-i18n="hop.t8">Implementasi Tactical RMM</span>
+                <span class="hop-title" data-i18n="p5.title">Implementasi Remote Monitoring &amp; Management</span>
                 <span class="hop-org">PT. Lotus Lingga Pratama</span>
               </span>
               <span class="hop-kind" data-i18n="hop.k.proj">Proyek</span>
@@ -292,8 +343,17 @@
             </button>
             <div class="hop-panel" hidden>
               <div class="hop-body">
-                  <p class="hop-text" data-i18n="hop.b8">Pengelolaan dan monitoring perangkat secara terpusat untuk remote troubleshooting, pembaruan, dan pemeliharaan.</p>
-                  <button type="button" class="hop-goto" data-goto="p5" data-i18n="hop.goto">Lihat detail proyek</button>
+    <div class="proj-inner">
+                    <div class="rmm" aria-hidden="true">
+                      <div class="rmm-hub">RMM</div>
+                      <div class="rmm-nodes"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                    </div>
+                    <ul class="proj-list">
+                      <li data-i18n="p5.l1">Menerapkan Tactical RMM untuk mengelola perangkat secara terpusat.</li>
+                      <li data-i18n="p5.l2">Mendukung remote troubleshooting, pembaruan sistem, dan pemeliharaan perangkat.</li>
+                      <li data-i18n="p5.l3">Monitoring perangkat untuk menekan downtime dan mempercepat penanganan insiden.</li>
+                    </ul>
+                  </div>
               </div>
             </div>
           </li>
@@ -391,149 +451,6 @@
             <h3 class="topo-info-title" id="topo-title">MikroTik RouterOS</h3>
             <p class="topo-info-desc" id="topo-desc"></p>
           </aside>
-        </div>
-      </div>
-    </section>
-
-    <!-- PROYEK -->
-    <section class="sec sec-proj" id="proyek" data-section>
-      <div class="wrap">
-        <h2 class="sec-title" data-i18n="proj.title">Proyek</h2>
-        <p class="sec-note" data-i18n="proj.note">Klik proyek untuk melihat detailnya.</p>
-
-        <div class="projects">
-          <article class="proj is-open" data-proj="p1">
-            <button class="proj-head" type="button" aria-expanded="true">
-              <span class="proj-title" data-i18n="p1.title">Setup infrastruktur IT pabrik baru</span>
-              <span class="proj-kind" data-i18n="p1.kind">Akhir 2021 — Feb 2022, dari nol</span>
-              <span class="proj-icon" aria-hidden="true"></span>
-            </button>
-            <div class="proj-panel">
-              <div class="proj-inner">
-                <div class="inventory">
-                  <div class="inv"><span class="inv-n" data-count="250">250</span><span class="inv-l" data-i18n="inv.cctv">unit CCTV</span></div>
-                  <div class="inv"><span class="inv-n" data-count="180">180</span><span class="inv-l" data-i18n="inv.pc">unit komputer</span></div>
-                  <div class="inv"><span class="inv-n" data-count="50">50</span><span class="inv-l" data-i18n="inv.pabx">telepon internal PABX</span></div>
-                  <div class="inv"><span class="inv-n" data-count="12">12</span><span class="inv-l" data-i18n="inv.acc">unit akses kontrol</span></div>
-                </div>
-                <ul class="proj-list">
-                  <li data-i18n="p1.l1">Berpartisipasi membangun infrastruktur IT dari awal untuk operasional pabrik.</li>
-                  <li data-i18n="p1.l2">Instalasi dan konfigurasi CCTV, komputer, akses kontrol, dan telepon internal.</li>
-                  <li data-i18n="p1.l3">Membangun dan memastikan kesiapan jaringan LAN serta konektivitas internet.</li>
-                  <li data-i18n="p1.l4">Setelah pabrik mulai produksi, pekerjaan berlanjut: masih banyak penarikan kabel jaringan dan pemasangan CCTV tambahan.</li>
-                </ul>
-              </div>
-            </div>
-          </article>
-
-          <article class="proj" data-proj="p3">
-            <button class="proj-head" type="button" aria-expanded="false">
-              <span class="proj-title" data-i18n="p3.title">Migrasi VPN site-to-site</span>
-              <span class="proj-kind" data-i18n="p3.kind">2022, L2TP ke WireGuard, MikroTik RouterOS</span>
-              <span class="proj-icon" aria-hidden="true"></span>
-            </button>
-            <div class="proj-panel" hidden>
-              <div class="proj-inner">
-                <div class="tunnel-multi">
-                  <div class="site site-hq"><span class="site-box"></span><span data-i18n="topo.hq">Kantor pusat</span></div>
-                  <div class="trows">
-                    <div class="trow"><div class="tunnel-pipe"><i class="pkt"></i><i class="pkt"></i></div><div class="site"><span class="site-box"></span><span>Surabaya</span></div></div>
-                    <div class="trow"><div class="tunnel-pipe"><i class="pkt"></i><i class="pkt"></i></div><div class="site"><span class="site-box"></span><span>Bandung</span></div></div>
-                    <div class="trow"><div class="tunnel-pipe"><i class="pkt"></i><i class="pkt"></i></div><div class="site"><span class="site-box"></span><span>Semarang</span></div></div>
-                  </div>
-                  <p class="tunnel-legend"><s>L2TP</s> <span class="arrow arrow-sm" aria-hidden="true"></span> WireGuard</p>
-                </div>
-                <ul class="proj-list">
-                  <li data-i18n="p3.l1">Merancang dan menguji sendiri konfigurasinya di lingkungan simulasi sebelum diterapkan ke jaringan produksi.</li>
-                  <li data-i18n="p3.l2">Memigrasikan VPN site-to-site dari L2TP ke WireGuard di MikroTik RouterOS untuk semua kantor cabang: Surabaya, Bandung, dan Semarang, setelah semua router di-upgrade ke RouterOS v7.</li>
-                  <li data-i18n="p3.l3">Konfigurasi tunnel, peer, dan routing agar komunikasi antarlokasi aman dan stabil.</li>
-                  <li data-i18n="p3.l4">Uji konektivitas end-to-end dan validasi konfigurasi supaya migrasi tidak mengganggu operasional.</li>
-                </ul>
-              </div>
-            </div>
-          </article>
-
-          <article class="proj" data-proj="p4">
-            <button class="proj-head" type="button" aria-expanded="false">
-              <span class="proj-title" data-i18n="p4.title">Migrasi infrastruktur routing MikroTik</span>
-              <span class="proj-kind" data-i18n="p4.kind">RouterOS 6 ke 7, static ke OSPF</span>
-              <span class="proj-icon" aria-hidden="true"></span>
-            </button>
-            <div class="proj-panel" hidden>
-              <div class="proj-inner">
-                <div class="shift">
-                  <div class="shift-row"><span class="from">RouterOS v6</span><span class="arrow" aria-hidden="true"></span><span class="to">RouterOS v7</span></div>
-                  <div class="shift-row"><span class="from">Static routing</span><span class="arrow" aria-hidden="true"></span><span class="to">Dynamic routing (OSPF)</span></div>
-                </div>
-                <ul class="proj-list">
-                  <li data-i18n="p4.l0">Menguji sendiri seluruh proses migrasi di lingkungan simulasi, lalu menerapkannya di kantor pusat dan semua kantor cabang.</li>
-                  <li data-i18n="p4.l1">Tahap pertama: upgrade MikroTik RouterOS dari versi 6 ke versi 7 di semua router. Ini dikerjakan sebelum migrasi VPN, karena WireGuard baru tersedia di RouterOS v7.</li>
-                  <li data-i18n="p4.l2">Tahap kedua, sekitar sebulan setelah tunnel WireGuard berjalan: migrasi routing dari static ke OSPF untuk pengelolaan rute yang lebih efisien, skalabel, dan andal.</li>
-                  <li data-i18n="p4.l3">Konfigurasi parameter OSPF dan validasi konektivitas antarlokasi setelah migrasi.</li>
-                </ul>
-              </div>
-            </div>
-          </article>
-
-          <article class="proj" data-proj="p2">
-            <button class="proj-head" type="button" aria-expanded="false">
-              <span class="proj-title" data-i18n="p2.title">Setup infrastruktur IT kantor cabang Bandung</span>
-              <span class="proj-kind" data-i18n="p2.kind">2023, dari nol</span>
-              <span class="proj-icon" aria-hidden="true"></span>
-            </button>
-            <div class="proj-panel" hidden>
-              <div class="proj-inner">
-                <div class="inventory">
-                  <div class="inv"><span class="inv-n" data-count="12">12</span><span class="inv-l" data-i18n="inv.cctv">unit CCTV</span></div>
-                  <div class="inv"><span class="inv-n" data-count="5">5</span><span class="inv-l">IP Phone</span></div>
-                  <div class="inv"><span class="inv-n" data-count="3">3</span><span class="inv-l" data-i18n="inv.pc">unit komputer</span></div>
-                </div>
-                <ul class="proj-list">
-                  <li data-i18n="p2.l1">Berpartisipasi membangun infrastruktur IT dari awal untuk operasional kantor cabang Bandung.</li>
-                  <li data-i18n="p2.l2">Membangun dan mengelola jaringan LAN serta konektivitas internet.</li>
-                </ul>
-              </div>
-            </div>
-          </article>
-
-          <article class="proj" data-proj="p6">
-            <button class="proj-head" type="button" aria-expanded="false">
-              <span class="proj-title" data-i18n="p6.title">Pemasangan CCTV ruko Surabaya</span>
-              <span class="proj-kind" data-i18n="p6.kind">Awal 2024</span>
-              <span class="proj-icon" aria-hidden="true"></span>
-            </button>
-            <div class="proj-panel" hidden>
-              <div class="proj-inner">
-                <dl class="proj-facts">
-                  <div><dt data-i18n="p6.f1">Lokasi</dt><dd data-i18n="p6.f1v">Ruko cabang Surabaya</dd></div>
-                  <div><dt data-i18n="p6.f2">Lingkup</dt><dd data-i18n="p6.f2v">Instalasi CCTV IP</dd></div>
-                </dl>
-                <ul class="proj-list">
-                  <li data-i18n="p6.l1">Instalasi dan konfigurasi sistem CCTV berbasis IP di ruko cabang Surabaya.</li>
-                </ul>
-              </div>
-            </div>
-          </article>
-          <article class="proj" data-proj="p5">
-            <button class="proj-head" type="button" aria-expanded="false">
-              <span class="proj-title" data-i18n="p5.title">Implementasi Remote Monitoring &amp; Management</span>
-              <span class="proj-kind" data-i18n="p5.kind">Awal 2026, Tactical RMM</span>
-              <span class="proj-icon" aria-hidden="true"></span>
-            </button>
-            <div class="proj-panel" hidden>
-              <div class="proj-inner">
-                <div class="rmm" aria-hidden="true">
-                  <div class="rmm-hub">RMM</div>
-                  <div class="rmm-nodes"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-                </div>
-                <ul class="proj-list">
-                  <li data-i18n="p5.l1">Menerapkan Tactical RMM untuk mengelola perangkat secara terpusat.</li>
-                  <li data-i18n="p5.l2">Mendukung remote troubleshooting, pembaruan sistem, dan pemeliharaan perangkat.</li>
-                  <li data-i18n="p5.l3">Monitoring perangkat untuk menekan downtime dan mempercepat penanganan insiden.</li>
-                </ul>
-              </div>
-            </div>
-          </article>
         </div>
       </div>
     </section>
@@ -671,9 +588,9 @@
     </section>
   </main>
 
-  <script src="assets/js/i18n.js?v=22" defer></script>
-  <script src="assets/js/projects.js?v=22" defer></script>
-  <script src="assets/js/main.js?v=22" defer></script>
+  <script src="assets/js/i18n.js?v=24" defer></script>
+  <script src="assets/js/projects.js?v=24" defer></script>
+  <script src="assets/js/main.js?v=24" defer></script>
   <!-- Statistik pengunjung: GoatCounter (tanpa cookie). Dasbor: https://perdiruhiyat.goatcounter.com -->
   <script data-goatcounter="https://perdiruhiyat.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>

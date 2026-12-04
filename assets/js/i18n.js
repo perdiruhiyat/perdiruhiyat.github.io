@@ -17,7 +17,7 @@ window.I18N = {
 
     "hero.role": "IT Support Technician in Padalarang, West Bandung. More than five years of keeping computers, networks, servers, CCTV, and office phones up and running.",
     "hero.contact": "Get in touch",
-    "hero.projects": "See projects",
+    "hero.projects": "See experience",
     "hero.uptime": "Uptime since Sep 2021",
     "card.work": "At work",
     "card.off": "Off duty",
@@ -35,7 +35,7 @@ window.I18N = {
     "facts.studyv": "Informatics Engineering, Universitas Teknologi Bandung",
 
     "exp.title": "Work experience",
-    "exp.note": "Read it like a traceroute: every hop is one stop along my career. Click a hop to see the details.",
+    "exp.note": "My jobs and projects, in order from the earliest. Click one to see the details.",
     "hop.k.job": "Job",
     "hop.k.proj": "Project",
     "hop.goto": "See project details",

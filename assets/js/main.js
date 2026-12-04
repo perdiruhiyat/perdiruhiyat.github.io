@@ -284,6 +284,7 @@
       hop.classList.toggle("is-open", open);
       if (open) {
         panel.hidden = false;
+        countIn(panel);
         if (!reduceMotion) panel.animate([{ height: "0px", opacity: 0 }, { height: panel.scrollHeight + "px", opacity: 1 }], { duration: 460, easing: "cubic-bezier(.22,1,.36,1)" });
       } else if (reduceMotion) {
         panel.hidden = true;
